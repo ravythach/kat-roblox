@@ -603,6 +603,11 @@
               "guid": "13082",
               "children": [
                 {
+                  "name": "GetWeaponStats",
+                  "className": "RemoteFunction",
+                  "guid": "6148585"
+                },
+                {
                   "name": "PrimaryFire",
                   "className": "RemoteEvent",
                   "guid": "18358"

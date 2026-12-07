@@ -2,15 +2,17 @@ local RepStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Debris = game:GetService("Debris")
 local primaryFireRemote = RepStorage.Remotes.Weapons.PrimaryFire
+local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
 local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
 local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
 
 local GumballGun = {}
 
 local tool = script.Parent
-local defaults = Config.Defaults
+local weaponStats = getWeaponStatsRemote:InvokeServer()
+
 local fireSound = tool.FireSound
-local fireDelay = defaults.fireDelay
+local fireDelay = weaponStats.fireDelay
 local isFiring = false
 local canFire = true
 

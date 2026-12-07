@@ -17,7 +17,7 @@ GumballGunConfig.Defaults = table.freeze({
 	multiMaxSpread = 2, -- Used for multi-bullet spread
 	maxBounces = 10,
 	bounceDecay = 0.95,
-	projectileCount = 5,
+	projectileCount = 1,
 })
 
 GumballGunConfig.gumballColors = {

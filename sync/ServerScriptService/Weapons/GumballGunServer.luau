@@ -1,6 +1,7 @@
 --|| DEPENDENCIES ||--
 local RepStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
+local PlayerService = require(game.ServerScriptService.Services.PlayerService)
 local SwiftCast = require(RepStorage.Packages.SwiftCast)
 local PartCache = require(RepStorage.Packages.PartCache)
 local ProjectileUtils = require(RepStorage.Modules.Utils.ProjectileUtils)
@@ -31,7 +32,7 @@ local bulletCache = PartCache.new(
 )
 
 --|| HELPER FUNCTIONS ||--
-local function getBulletPart(origin)
+local function getBulletPart(origin, bulletSize)
     local bullet = bulletCache:GetPart()
     local bulletTrail = bullet:FindFirstChildOfClass("Trail")
 
@@ -45,7 +46,10 @@ local function getBulletPart(origin)
 
     -- Randomize bullet color
     local randomColor = HelperUtils.getRandomColor(Config.gumballColors)
-    bullet.Color = randomColor
+	bullet.Color = randomColor
+	
+	-- Set bullet size
+	bullet.Size = bulletSize or Defaults.bulletSize
 
     -- Initialize trail
     if bulletTrail then
@@ -72,12 +76,14 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 	if not tool or tool.Name ~= "GumballGun" then return end
 
 	if typeof(mouseRay) ~= "Ray" then return end
+	
+	local weaponStats = PlayerService.Data[player].Loadout.Weapon.Stats
 
 	-- COOLDOWN --
 	local now = os.clock()
 	local previousFire = lastFire[player] or -math.huge
 
-	if now - previousFire < Defaults.fireDelay - FIRE_TOLERANCE then
+	if now - previousFire < weaponStats.fireDelay - FIRE_TOLERANCE then
 		return
 	end
 
@@ -124,7 +130,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 	local projectiles = {}
 
 	for count = 1, Defaults.projectileCount do
-		local bulletPart = getBulletPart(muzzleOrigin)
+		local bulletPart = getBulletPart(muzzleOrigin, weaponStats.bulletSize)
 		
 		-- First bullet is most accurate, other bullets have increased spread
 		if Defaults.bulletSpread then
@@ -138,11 +144,11 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 		-- Store projectiles in projectiles table
 		projectiles[count] = SwiftCast.CreateProjectile({
 			Position = muzzleOrigin,
-			Velocity = bulletDirection * Defaults.bulletSpeed + movementVelocity,
+			Velocity = bulletDirection * weaponStats.bulletSpeed + movementVelocity,
 			Acceleration =  Defaults.bulletGravity * Defaults.bulletGravMult,
 			MaxFlyTime = Defaults.bulletMaxTime,
 			MaxFlyDistance = Defaults.bulletMaxDist,
-			MaxPiercesPerStep = Defaults.maxBounces + 1,
+			MaxPiercesPerStep = weaponStats.maxBounces + 1,
 			ProjectilePart = bulletPart,
 			RaycastParams = params,
 			RaycastFunction = SwiftCast.RaycastFunctions.Spherecast,
@@ -150,7 +156,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 
 			UserData = {
 				Bounces = 0,
-				Damage = Defaults.damage,
+				Damage = weaponStats.damage,
 				LastHits = {},
 			},
 
@@ -180,14 +186,14 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 					projectile.Velocity = reflectedVelocity * Defaults.bounceDecay
 
 					-- Prevents sphere center from hitting same surface by moving immediately
-					local radius = Defaults.bulletSize.X / 2
+					local radius = weaponStats.bulletSize.X / 2
 					projectile.Position = result.Position + normal * (radius + 0.01)
 					
 					-- Revert gravity after bouncing
 					projectile.Acceleration = Defaults.bulletGravity * 1
 					
 					-- Adjust damage after bouncing
-					data.Damage = Defaults.bounceDamage
+					data.Damage = weaponStats.bounceDamage
 				end
 			end,
 
@@ -195,7 +201,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 				local data = projectile.UserData
 				
 				-- Return if max bounces reached
-				if data.Bounces >= Defaults.maxBounces then
+				if data.Bounces >= weaponStats.maxBounces then
 					return false
 				end
 				
