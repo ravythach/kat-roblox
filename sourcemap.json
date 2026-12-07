@@ -347,14 +347,6 @@
               ]
             },
             {
-              "name": "PlayerStates",
-              "className": "ModuleScript",
-              "guid": "15274",
-              "filePaths": [
-                "sync/ReplicatedStorage/Modules/PlayerStates.luau"
-              ]
-            },
-            {
               "name": "Shared",
               "className": "Folder",
               "guid": "13055",
@@ -7849,22 +7841,74 @@
             {
               "name": "AviatorHat",
               "className": "Model",
-              "guid": "12385716"
+              "guid": "12385716",
+              "children": [
+                {
+                  "name": "Aviator hat.006",
+                  "className": "MeshPart",
+                  "guid": "12385701"
+                }
+              ]
+            },
+            {
+              "name": "Blades",
+              "className": "Model",
+              "guid": "12385711",
+              "children": [
+                {
+                  "name": "Cube.003",
+                  "className": "MeshPart",
+                  "guid": "12385695"
+                }
+              ]
             },
             {
               "name": "Body",
               "className": "Model",
-              "guid": "12385713"
+              "guid": "12385713",
+              "children": [
+                {
+                  "name": "Gus_lambert2_0.001",
+                  "className": "MeshPart",
+                  "guid": "12385698"
+                }
+              ]
             },
             {
               "name": "Feet",
               "className": "Model",
-              "guid": "12385715"
+              "guid": "12385715",
+              "children": [
+                {
+                  "name": "Gus_lambert2_0.002",
+                  "className": "MeshPart",
+                  "guid": "12385700"
+                }
+              ]
             },
             {
               "name": "GlassL",
               "className": "Model",
-              "guid": "12385703"
+              "guid": "12385703",
+              "children": [
+                {
+                  "name": "Aviator hat.014",
+                  "className": "MeshPart",
+                  "guid": "12385692"
+                }
+              ]
+            },
+            {
+              "name": "GlassR",
+              "className": "Model",
+              "guid": "12385710",
+              "children": [
+                {
+                  "name": "Aviator hat.015",
+                  "className": "MeshPart",
+                  "guid": "12385694"
+                }
+              ]
             },
             {
               "name": "Nose",
@@ -7886,12 +7930,66 @@
             {
               "name": "Rod",
               "className": "Model",
-              "guid": "12385712"
+              "guid": "12385712",
+              "children": [
+                {
+                  "name": "Cube.001",
+                  "className": "MeshPart",
+                  "guid": "12385697"
+                },
+                {
+                  "name": "Cube.0012",
+                  "className": "MeshPart",
+                  "guid": "12385696"
+                }
+              ]
             },
             {
               "name": "Scarf",
               "className": "Model",
-              "guid": "12385704"
+              "guid": "12385704",
+              "children": [
+                {
+                  "name": "snowman.fbx",
+                  "className": "Model",
+                  "guid": "12385705",
+                  "children": [
+                    {
+                      "name": "RootNode",
+                      "className": "Model",
+                      "guid": "12385706",
+                      "children": [
+                        {
+                          "name": "snowman",
+                          "className": "Model",
+                          "guid": "12385707",
+                          "children": [
+                            {
+                              "name": "Object_4",
+                              "className": "Model",
+                              "guid": "12385708",
+                              "children": [
+                                {
+                                  "name": "snowman_snowman_0_Node",
+                                  "className": "Model",
+                                  "guid": "12385709",
+                                  "children": [
+                                    {
+                                      "name": "snowman_snowman_0",
+                                      "className": "MeshPart",
+                                      "guid": "12385693"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
