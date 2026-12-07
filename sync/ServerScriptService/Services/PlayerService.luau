@@ -12,13 +12,9 @@ PlayerService.Initialize = function(player)
 			Weapon = {
 				Name = nil,
 				Stats = {},
+				Upgrades = {},
 			},
-			Ability1 = {},
-			Ability2 = {},
-			Ability3 = {},
 		},
-		
-		Upgrades = {},
 	}
 end
 

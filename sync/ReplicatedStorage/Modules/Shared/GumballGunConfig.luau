@@ -20,6 +20,29 @@ GumballGunConfig.Defaults = table.freeze({
 	projectileCount = 1,
 })
 
+GumballGunConfig.Upgrades = {
+	Damage = {
+		stat = "damage",
+		operation = "Percent",
+
+		values = {
+			Common = 0.10,
+			Uncommon = 0.15,
+			Rare = 0.20,
+		},
+	},
+	
+	ProjectileCount = {
+		stat = "projectileCount",
+		operation = "Add",
+
+		values = {
+			Rare = 1,
+			Legendary = 2,
+		},
+	},
+}
+
 GumballGunConfig.gumballColors = {
 	Color3.fromRGB(255, 75, 90),
 	Color3.fromRGB(255, 150, 60),

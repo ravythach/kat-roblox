@@ -8,7 +8,6 @@ local PlayerCamera = require(RepStorage.Modules.Client.PlayerCamera)
 local CameraConfig = require(RepStorage.Modules.Client.CameraConfig)
 
 
-
 local weapon = script.Parent
 local weaponStats = getWeaponStatsRemote:InvokeServer()
 local fireSound = weapon.FireSound

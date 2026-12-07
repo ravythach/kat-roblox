@@ -129,7 +129,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 	-- Fire multiple projectiles
 	local projectiles = {}
 
-	for count = 1, Defaults.projectileCount do
+	for count = 1, weaponStats.projectileCount do
 		local bulletPart = getBulletPart(muzzleOrigin, weaponStats.bulletSize)
 		
 		-- First bullet is most accurate, other bullets have increased spread

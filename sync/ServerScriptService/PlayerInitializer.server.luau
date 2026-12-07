@@ -1,5 +1,7 @@
 local Players = game:GetService("Players")
-local PlayerService = require(game:GetService("ServerScriptService").Services.PlayerService)
+local ServerScriptService = game:GetService("ServerScriptService")
+local PlayerService = require(ServerScriptService.Services.PlayerService)
+local UpgradeService = require(ServerScriptService.Services.UpgradeService)
 local RepStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local PhysicsService = game:GetService("PhysicsService")
@@ -62,6 +64,8 @@ function initializeWeapons(player)
 	loadout.Weapon.Stats = table.clone(weaponDefaults)
 
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
+	
+	UpgradeService.ApplyUpgrade(player, require(SharedModules[`{weapon.Name}Config`]), "ProjectileCount", "Legendary")
 end
 
 Players.PlayerAdded:Connect(function(player)

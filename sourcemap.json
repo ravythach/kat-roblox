@@ -694,6 +694,14 @@
               ]
             },
             {
+              "name": "UpgradeService",
+              "className": "ModuleScript",
+              "guid": "12944260",
+              "filePaths": [
+                "sync/ServerScriptService/Services/UpgradeService.luau"
+              ]
+            },
+            {
               "name": "WeaponService",
               "className": "Script",
               "guid": "18393",
