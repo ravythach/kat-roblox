@@ -313,6 +313,14 @@
               "guid": "13056",
               "children": [
                 {
+                  "name": "CameraConfig",
+                  "className": "ModuleScript",
+                  "guid": "15273",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/Modules/Client/CameraConfig.luau"
+                  ]
+                },
+                {
                   "name": "PlayerActions",
                   "className": "ModuleScript",
                   "guid": "15277",
@@ -327,15 +335,15 @@
                   "filePaths": [
                     "sync/ReplicatedStorage/Modules/Client/PlayerAnimations.luau"
                   ]
+                },
+                {
+                  "name": "PlayerCamera",
+                  "className": "ModuleScript",
+                  "guid": "8669752",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/Modules/Client/PlayerCamera.luau"
+                  ]
                 }
-              ]
-            },
-            {
-              "name": "PlayerConfig",
-              "className": "ModuleScript",
-              "guid": "15273",
-              "filePaths": [
-                "sync/ReplicatedStorage/Modules/PlayerConfig.luau"
               ]
             },
             {
@@ -5125,27 +5133,19 @@
           "guid": "18429",
           "children": [
             {
+              "name": "CameraHandler",
+              "className": "LocalScript",
+              "guid": "9789459",
+              "filePaths": [
+                "sync/StarterPlayer/StarterPlayerScripts/CameraHandler.client.luau"
+              ]
+            },
+            {
               "name": "InputHandler",
               "className": "LocalScript",
               "guid": "14209",
               "filePaths": [
                 "sync/StarterPlayer/StarterPlayerScripts/InputHandler.client.luau"
-              ]
-            },
-            {
-              "name": "PlayerActions",
-              "className": "LocalScript",
-              "guid": "14210",
-              "filePaths": [
-                "sync/StarterPlayer/StarterPlayerScripts/PlayerActions.client.luau"
-              ]
-            },
-            {
-              "name": "PlayerCamera",
-              "className": "LocalScript",
-              "guid": "14208",
-              "filePaths": [
-                "sync/StarterPlayer/StarterPlayerScripts/PlayerCamera.client.luau"
               ]
             }
           ]
@@ -7844,6 +7844,60 @@
         {
           "name": "AlvinAviator",
           "className": "Model",
+          "guid": "12385702",
+          "children": [
+            {
+              "name": "AviatorHat",
+              "className": "Model",
+              "guid": "12385716"
+            },
+            {
+              "name": "Body",
+              "className": "Model",
+              "guid": "12385713"
+            },
+            {
+              "name": "Feet",
+              "className": "Model",
+              "guid": "12385715"
+            },
+            {
+              "name": "GlassL",
+              "className": "Model",
+              "guid": "12385703"
+            },
+            {
+              "name": "Nose",
+              "className": "Model",
+              "guid": "12385714",
+              "children": [
+                {
+                  "name": "Gus_lambert2_0.003",
+                  "className": "MeshPart",
+                  "guid": "12385699"
+                }
+              ]
+            },
+            {
+              "name": "PackageLink",
+              "className": "PackageLink",
+              "guid": "12385717"
+            },
+            {
+              "name": "Rod",
+              "className": "Model",
+              "guid": "12385712"
+            },
+            {
+              "name": "Scarf",
+              "className": "Model",
+              "guid": "12385704"
+            }
+          ]
+        },
+        {
+          "name": "AlvinAviator",
+          "className": "Model",
           "guid": "15059",
           "children": [
             {
@@ -7986,326 +8040,6 @@
                                       "name": "snowman_snowman_0",
                                       "className": "MeshPart",
                                       "guid": "14610"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "AlvinAviator",
-          "className": "Model",
-          "guid": "15075",
-          "children": [
-            {
-              "name": "AviatorHat",
-              "className": "Model",
-              "guid": "15087",
-              "children": [
-                {
-                  "name": "Aviator hat.006",
-                  "className": "MeshPart",
-                  "guid": "14628"
-                }
-              ]
-            },
-            {
-              "name": "Blades",
-              "className": "Model",
-              "guid": "15086",
-              "children": [
-                {
-                  "name": "Cube.003",
-                  "className": "MeshPart",
-                  "guid": "14627"
-                }
-              ]
-            },
-            {
-              "name": "Body",
-              "className": "Model",
-              "guid": "15088",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.001",
-                  "className": "MeshPart",
-                  "guid": "14629"
-                }
-              ]
-            },
-            {
-              "name": "Feet",
-              "className": "Model",
-              "guid": "15082",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.002",
-                  "className": "MeshPart",
-                  "guid": "14623"
-                }
-              ]
-            },
-            {
-              "name": "GlassL",
-              "className": "Model",
-              "guid": "15085",
-              "children": [
-                {
-                  "name": "Aviator hat.014",
-                  "className": "MeshPart",
-                  "guid": "14626"
-                }
-              ]
-            },
-            {
-              "name": "GlassR",
-              "className": "Model",
-              "guid": "15084",
-              "children": [
-                {
-                  "name": "Aviator hat.015",
-                  "className": "MeshPart",
-                  "guid": "14625"
-                }
-              ]
-            },
-            {
-              "name": "Nose",
-              "className": "Model",
-              "guid": "15083",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.003",
-                  "className": "MeshPart",
-                  "guid": "14624"
-                }
-              ]
-            },
-            {
-              "name": "PackageLink",
-              "className": "PackageLink",
-              "guid": "16791"
-            },
-            {
-              "name": "Rod",
-              "className": "Model",
-              "guid": "15089",
-              "children": [
-                {
-                  "name": "Cube.001",
-                  "className": "MeshPart",
-                  "guid": "14631"
-                },
-                {
-                  "name": "Cube.0012",
-                  "className": "MeshPart",
-                  "guid": "14630"
-                }
-              ]
-            },
-            {
-              "name": "Scarf",
-              "className": "Model",
-              "guid": "15076",
-              "children": [
-                {
-                  "name": "snowman.fbx",
-                  "className": "Model",
-                  "guid": "15077",
-                  "children": [
-                    {
-                      "name": "RootNode",
-                      "className": "Model",
-                      "guid": "15078",
-                      "children": [
-                        {
-                          "name": "snowman",
-                          "className": "Model",
-                          "guid": "15079",
-                          "children": [
-                            {
-                              "name": "Object_4",
-                              "className": "Model",
-                              "guid": "15080",
-                              "children": [
-                                {
-                                  "name": "snowman_snowman_0_Node",
-                                  "className": "Model",
-                                  "guid": "15081",
-                                  "children": [
-                                    {
-                                      "name": "snowman_snowman_0",
-                                      "className": "MeshPart",
-                                      "guid": "14622"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "AlvinAviator",
-          "className": "Model",
-          "guid": "15090",
-          "children": [
-            {
-              "name": "AviatorHat",
-              "className": "Model",
-              "guid": "15102",
-              "children": [
-                {
-                  "name": "Aviator hat.006",
-                  "className": "MeshPart",
-                  "guid": "14638"
-                }
-              ]
-            },
-            {
-              "name": "Blades",
-              "className": "Model",
-              "guid": "15101",
-              "children": [
-                {
-                  "name": "Cube.003",
-                  "className": "MeshPart",
-                  "guid": "14637"
-                }
-              ]
-            },
-            {
-              "name": "Body",
-              "className": "Model",
-              "guid": "15103",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.001",
-                  "className": "MeshPart",
-                  "guid": "14639"
-                }
-              ]
-            },
-            {
-              "name": "Feet",
-              "className": "Model",
-              "guid": "15097",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.002",
-                  "className": "MeshPart",
-                  "guid": "14633"
-                }
-              ]
-            },
-            {
-              "name": "GlassL",
-              "className": "Model",
-              "guid": "15100",
-              "children": [
-                {
-                  "name": "Aviator hat.014",
-                  "className": "MeshPart",
-                  "guid": "14636"
-                }
-              ]
-            },
-            {
-              "name": "GlassR",
-              "className": "Model",
-              "guid": "15099",
-              "children": [
-                {
-                  "name": "Aviator hat.015",
-                  "className": "MeshPart",
-                  "guid": "14635"
-                }
-              ]
-            },
-            {
-              "name": "Nose",
-              "className": "Model",
-              "guid": "15098",
-              "children": [
-                {
-                  "name": "Gus_lambert2_0.003",
-                  "className": "MeshPart",
-                  "guid": "14634"
-                }
-              ]
-            },
-            {
-              "name": "PackageLink",
-              "className": "PackageLink",
-              "guid": "16792"
-            },
-            {
-              "name": "Rod",
-              "className": "Model",
-              "guid": "15104",
-              "children": [
-                {
-                  "name": "Cube.001",
-                  "className": "MeshPart",
-                  "guid": "14641"
-                },
-                {
-                  "name": "Cube.0012",
-                  "className": "MeshPart",
-                  "guid": "14640"
-                }
-              ]
-            },
-            {
-              "name": "Scarf",
-              "className": "Model",
-              "guid": "15091",
-              "children": [
-                {
-                  "name": "snowman.fbx",
-                  "className": "Model",
-                  "guid": "15092",
-                  "children": [
-                    {
-                      "name": "RootNode",
-                      "className": "Model",
-                      "guid": "15093",
-                      "children": [
-                        {
-                          "name": "snowman",
-                          "className": "Model",
-                          "guid": "15094",
-                          "children": [
-                            {
-                              "name": "Object_4",
-                              "className": "Model",
-                              "guid": "15095",
-                              "children": [
-                                {
-                                  "name": "snowman_snowman_0_Node",
-                                  "className": "Model",
-                                  "guid": "15096",
-                                  "children": [
-                                    {
-                                      "name": "snowman_snowman_0",
-                                      "className": "MeshPart",
-                                      "guid": "14632"
                                     }
                                   ]
                                 }
@@ -9494,75 +9228,6 @@
           ]
         },
         {
-          "name": "BlueRobot",
-          "className": "Model",
-          "guid": "15122",
-          "children": [
-            {
-              "name": "Antenna-L",
-              "className": "MeshPart",
-              "guid": "14660"
-            },
-            {
-              "name": "Antenna-R",
-              "className": "MeshPart",
-              "guid": "14664"
-            },
-            {
-              "name": "Arm-L",
-              "className": "MeshPart",
-              "guid": "14658"
-            },
-            {
-              "name": "Arm-R",
-              "className": "MeshPart",
-              "guid": "14663"
-            },
-            {
-              "name": "Body",
-              "className": "MeshPart",
-              "guid": "14661"
-            },
-            {
-              "name": "Brain",
-              "className": "MeshPart",
-              "guid": "14665"
-            },
-            {
-              "name": "Face",
-              "className": "MeshPart",
-              "guid": "14657",
-              "children": [
-                {
-                  "name": "WeldConstraint",
-                  "className": "WeldConstraint",
-                  "guid": "19320"
-                }
-              ]
-            },
-            {
-              "name": "Face-BG",
-              "className": "MeshPart",
-              "guid": "14666"
-            },
-            {
-              "name": "Head",
-              "className": "MeshPart",
-              "guid": "14662"
-            },
-            {
-              "name": "Leg-L",
-              "className": "MeshPart",
-              "guid": "14656"
-            },
-            {
-              "name": "Leg-R",
-              "className": "MeshPart",
-              "guid": "14659"
-            }
-          ]
-        },
-        {
           "name": "Bottom",
           "className": "Folder",
           "guid": "13048"
@@ -9713,18 +9378,6 @@
               "name": "SurfaceAppearance",
               "className": "SurfaceAppearance",
               "guid": "18635"
-            }
-          ]
-        },
-        {
-          "name": "Dartboard",
-          "className": "MeshPart",
-          "guid": "14883",
-          "children": [
-            {
-              "name": "SurfaceAppearance",
-              "className": "SurfaceAppearance",
-              "guid": "18640"
             }
           ]
         },
@@ -12468,7 +12121,7 @@
               "className": "Script",
               "guid": "18385",
               "filePaths": [
-                "sync/Workspace/LEGO Snapper/OnDeath__18385.server.luau"
+                "sync/Workspace/LEGO Snapper/OnDeath.server.luau"
               ]
             },
             {
@@ -14439,7 +14092,7 @@
               "className": "Script",
               "guid": "18387",
               "filePaths": [
-                "sync/Workspace/LEGO Snapper/OnDeath.server.luau"
+                "sync/Workspace/LEGO Snapper/OnDeath__18387.server.luau"
               ]
             },
             {
@@ -17705,73 +17358,6 @@
                       ]
                     },
                     {
-                      "name": "DeskChair",
-                      "className": "Model",
-                      "guid": "14910",
-                      "children": [
-                        {
-                          "name": "Arm-L",
-                          "className": "MeshPart",
-                          "guid": "14276"
-                        },
-                        {
-                          "name": "Arm-R",
-                          "className": "MeshPart",
-                          "guid": "14265"
-                        },
-                        {
-                          "name": "Back Cushion",
-                          "className": "MeshPart",
-                          "guid": "14271"
-                        },
-                        {
-                          "name": "Back Support",
-                          "className": "MeshPart",
-                          "guid": "14266"
-                        },
-                        {
-                          "name": "Bottom Rod",
-                          "className": "MeshPart",
-                          "guid": "14275"
-                        },
-                        {
-                          "name": "Seat Cushion",
-                          "className": "MeshPart",
-                          "guid": "14267"
-                        },
-                        {
-                          "name": "Wheel",
-                          "className": "MeshPart",
-                          "guid": "14268"
-                        },
-                        {
-                          "name": "Wheel.001",
-                          "className": "MeshPart",
-                          "guid": "14272"
-                        },
-                        {
-                          "name": "Wheel.002",
-                          "className": "MeshPart",
-                          "guid": "14269"
-                        },
-                        {
-                          "name": "Wheel.003",
-                          "className": "MeshPart",
-                          "guid": "14270"
-                        },
-                        {
-                          "name": "Wheel.004",
-                          "className": "MeshPart",
-                          "guid": "14273"
-                        },
-                        {
-                          "name": "Wheels Connector",
-                          "className": "MeshPart",
-                          "guid": "14274"
-                        }
-                      ]
-                    },
-                    {
                       "name": "DeskLamp",
                       "className": "Model",
                       "guid": "14904",
@@ -17816,50 +17402,6 @@
                       ]
                     },
                     {
-                      "name": "DeskLamp",
-                      "className": "Model",
-                      "guid": "14911",
-                      "children": [
-                        {
-                          "name": "Button",
-                          "className": "MeshPart",
-                          "guid": "14280"
-                        },
-                        {
-                          "name": "Cylinder",
-                          "className": "MeshPart",
-                          "guid": "14279"
-                        },
-                        {
-                          "name": "Lamp Ball",
-                          "className": "MeshPart",
-                          "guid": "14277"
-                        },
-                        {
-                          "name": "LampLight",
-                          "className": "MeshPart",
-                          "guid": "14278"
-                        },
-                        {
-                          "name": "Lighting",
-                          "className": "Part",
-                          "guid": "16833",
-                          "children": [
-                            {
-                              "name": "SurfaceLight",
-                              "className": "SurfaceLight",
-                              "guid": "18642"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Part",
-                          "className": "Part",
-                          "guid": "16832"
-                        }
-                      ]
-                    },
-                    {
                       "name": "Keyboard",
                       "className": "Model",
                       "guid": "14905",
@@ -17873,23 +17415,6 @@
                           "name": "Keys",
                           "className": "MeshPart",
                           "guid": "14238"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Keyboard",
-                      "className": "Model",
-                      "guid": "14909",
-                      "children": [
-                        {
-                          "name": "Frame",
-                          "className": "MeshPart",
-                          "guid": "14264"
-                        },
-                        {
-                          "name": "Keys",
-                          "className": "MeshPart",
-                          "guid": "14263"
                         }
                       ]
                     },
@@ -18438,26 +17963,6 @@
           "name": "Part",
           "className": "Part",
           "guid": "16921"
-        },
-        {
-          "name": "Part",
-          "className": "Part",
-          "guid": "16922"
-        },
-        {
-          "name": "Part",
-          "className": "Part",
-          "guid": "16923"
-        },
-        {
-          "name": "Part",
-          "className": "Part",
-          "guid": "16924"
-        },
-        {
-          "name": "Part",
-          "className": "Part",
-          "guid": "16925"
         },
         {
           "name": "Rig",

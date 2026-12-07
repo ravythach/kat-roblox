@@ -1,7 +1,7 @@
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
---|| HELPER FUNCTIONS ||--
+--| Helper Functions |--
 
 local function getEquippedWeapon()
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -9,17 +9,19 @@ local function getEquippedWeapon()
 
 	local tool = character:FindFirstChildOfClass("Tool")
 	if not tool then return end
-
+	
+	-- Retrieve weapon's client script
 	local module = tool:FindFirstChild(`{tool.Name}Client`)
 	if not module or not module:IsA("ModuleScript") then return end
 
 	return require(module)
 end
 
---|| MAIN ACTIONS || --
+----- || MAIN ACTIONS || ------
 
 local PlayerActions = {}
 
+-- Weapon Actions --
 PlayerActions.PrimaryFire = function(mouseDown)
 	local weapon = getEquippedWeapon()
 	
@@ -27,5 +29,14 @@ PlayerActions.PrimaryFire = function(mouseDown)
 		weapon.PrimaryFire(mouseDown)
 	end
 end
+
+PlayerActions.SecondaryFire = function(mouseDown)
+	local weapon = getEquippedWeapon()
+
+	if weapon and weapon.SecondaryFire then
+		weapon.SecondaryFire(mouseDown)
+	end
+end
+
 
 return PlayerActions

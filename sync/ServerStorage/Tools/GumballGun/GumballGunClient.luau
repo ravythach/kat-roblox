@@ -4,21 +4,25 @@ local Debris = game:GetService("Debris")
 local primaryFireRemote = RepStorage.Remotes.Weapons.PrimaryFire
 local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
 local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
-local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
+local PlayerCamera = require(RepStorage.Modules.Client.PlayerCamera)
+local CameraConfig = require(RepStorage.Modules.Client.CameraConfig)
+
+
+
+local weapon = script.Parent
+local weaponStats = getWeaponStatsRemote:InvokeServer()
+local fireSound = weapon.FireSound
+local fireDelay = weaponStats.fireDelay
+local isFiring = false
+local isAiming = false
+local canFire = true
 
 local GumballGun = {}
 
-local tool = script.Parent
-local weaponStats = getWeaponStatsRemote:InvokeServer()
-
-local fireSound = tool.FireSound
-local fireDelay = weaponStats.fireDelay
-local isFiring = false
-local canFire = true
-
+--| Helper Functions |--
 local function playFireSound()
 	local sound = fireSound:Clone()
-	sound.Parent = tool.Handle
+	sound.Parent = weapon.Handle
 	sound:Play()
 
 	Debris:AddItem(sound, math.max(sound.TimeLength, 2))
@@ -40,6 +44,15 @@ local function fire()
 	end)
 end
 
+local function aim()
+	isAiming = true
+	
+	
+end
+
+
+--|| MAIN WEAPON FUNCTIONS ||--
+
 GumballGun.PrimaryFire = function(mouseDown)
 	isFiring = mouseDown
 
@@ -48,7 +61,17 @@ GumballGun.PrimaryFire = function(mouseDown)
 	end
 end
 
-tool.Unequipped:Connect(function()
+GumballGun.SecondaryFire = function(mouseDown)
+	isAiming = mouseDown
+	
+	if isAiming then
+		PlayerCamera.ChangeFOV(CameraConfig.AimFOV)
+	else
+		PlayerCamera.ChangeFOV(CameraConfig.FOV)
+	end
+end
+
+weapon.Unequipped:Connect(function()
 	isFiring = false
 end)
 

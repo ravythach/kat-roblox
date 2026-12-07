@@ -5,15 +5,6 @@ local ServerStorage = game:GetService("ServerStorage")
 local PhysicsService = game:GetService("PhysicsService")
 local SharedModules = RepStorage.Modules.Shared
 
-
-Players.PlayerAdded:Connect(function(player)
-	player.CharacterAdded:Connect(function(character)
-		PlayerService.Initialize(player)
-		initializeWeapons(player)
-		initializeCollisionGroups(character)
-	end)
-end)
-
 function initializeCollisionGroups(character)
 	--|| COLLISION GROUPS ||--
 	local collisionGroups = {
@@ -62,13 +53,22 @@ function initializeWeapons(player)
 	for _, tool in ipairs(tools) do
 		tool:Clone().Parent = backpack
 	end
-	
+
 	local weapon = backpack:FindFirstChildWhichIsA("Tool")
 	local weaponDefaults = table.clone(require(SharedModules[`{weapon.Name}Config`]).Defaults)
-	
+
 	local loadout = PlayerService.Data[player].Loadout
 	loadout.Weapon.Name = weapon.Name
 	loadout.Weapon.Stats = table.clone(weaponDefaults)
-	
+
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
 end
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		PlayerService.Initialize(player)
+		initializeWeapons(player)
+		initializeCollisionGroups(character)
+	end)
+end)
+

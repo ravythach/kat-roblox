@@ -49,7 +49,6 @@ end
 	Left-Click	| Primary Fire
 	Right-Click | Secondary Fire
 	Left-Shift  | Sprint
-	Right-Click | Aim
 	Key: B		| Boomerang
 	
 -----------------------------------------]]
@@ -61,15 +60,15 @@ UIS.InputBegan:Connect(function(input, gpe)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 then
 		PlayerActions.PrimaryFire(true)
 	end
+	
+	-- Right-Click	
+	if input.UserInputType == Enum.UserInputType.MouseButton2 then
+		PlayerActions.SecondaryFire(true)
+	end
 			
 	-- Left-Shift
 	if input.KeyCode == Enum.KeyCode.LeftShift then	
 		dashEvent:FireServer()
-	end
-	
-	-- Right-Click	
-	if input.UserInputType == Enum.UserInputType.MouseButton2 then
-		aimEvent:Fire()
 	end
 	
 	-- Key: B
@@ -88,6 +87,6 @@ UIS.InputEnded:Connect(function(input)
 	
 	-- Right-Click
 	if input.UserInputType == Enum.UserInputType.MouseButton2 then
-		cancelAimEvent:Fire()
+		PlayerActions.SecondaryFire(false)
 	end
 end)
