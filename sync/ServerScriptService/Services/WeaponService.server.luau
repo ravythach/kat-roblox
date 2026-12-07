@@ -1,7 +1,10 @@
 local ServerScriptService = game:GetService("ServerScriptService")
 local RepStorage = game:GetService("ReplicatedStorage")
-local GumballGunServer = require(ServerScriptService.Weapons.GumballGunServer)
+local PlayerService = require(ServerScriptService.Services.PlayerService)
 local primaryFireRemote = RepStorage.Remotes.Weapons.PrimaryFire
+
+-- All Weapon Server Scripts required here
+local GumballGunServer = require(ServerScriptService.Weapons.GumballGunServer)
 
 primaryFireRemote.OnServerEvent:Connect(function(player, mouseRay)
 	GumballGunServer.PrimaryFire(player, mouseRay)

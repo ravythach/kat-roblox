@@ -6,7 +6,7 @@ local PartCache = require(RepStorage.Packages.PartCache)
 local ProjectileUtils = require(RepStorage.Modules.Utils.ProjectileUtils)
 local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
 local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
-local settings = Config.settings
+local Defaults = Config.Defaults
 
 local GumballGunServer = {}
 
@@ -15,7 +15,7 @@ local FIRE_TOLERANCE = 0.015 	-- Allows server to file a little earlier to compe
 local TERMINATE_VELOCITY = 5 	-- If bullet is moving slower than this velocity, it will be destroyed
 
 -- Bullets Folder --
-local bulletTemplate = ProjectileUtils.getGumballTemplate(settings.bulletSize)
+local bulletTemplate = ProjectileUtils.getGumballTemplate(Defaults.bulletSize)
 local bulletsFolder = workspace:FindFirstChild("BulletsFolder")
 if not bulletsFolder then
 	bulletsFolder = Instance.new("Folder")
@@ -77,7 +77,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 	local now = os.clock()
 	local previousFire = lastFire[player] or -math.huge
 
-	if now - previousFire < settings.fireDelay - FIRE_TOLERANCE then
+	if now - previousFire < Defaults.fireDelay - FIRE_TOLERANCE then
 		return
 	end
 
@@ -123,26 +123,26 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 	-- Fire multiple projectiles
 	local projectiles = {}
 
-	for count = 1, settings.projectileCount do
+	for count = 1, Defaults.projectileCount do
 		local bulletPart = getBulletPart(muzzleOrigin)
 		
 		-- First bullet is most accurate, other bullets have increased spread
-		if settings.bulletSpread then
+		if Defaults.bulletSpread then
 			if count == 1 then
-				bulletDirection = ProjectileUtils.applyDirectionalSpread(bulletDirection, settings.bulletMinSpread, settings.bulletMaxSpread)
+				bulletDirection = ProjectileUtils.applyDirectionalSpread(bulletDirection, Defaults.bulletMinSpread, Defaults.bulletMaxSpread)
 			else
-				bulletDirection = ProjectileUtils.applyDirectionalSpread(bulletDirection, settings.multiMinSpread, settings.multiMaxSpread)
+				bulletDirection = ProjectileUtils.applyDirectionalSpread(bulletDirection, Defaults.multiMinSpread, Defaults.multiMaxSpread)
 			end
 		end
 		
 		-- Store projectiles in projectiles table
 		projectiles[count] = SwiftCast.CreateProjectile({
 			Position = muzzleOrigin,
-			Velocity = bulletDirection * settings.bulletSpeed + movementVelocity,
-			Acceleration =  settings.bulletGravity * settings.bulletGravMult,
-			MaxFlyTime = settings.bulletMaxTime,
-			MaxFlyDistance = settings.bulletMaxDist,
-			MaxPiercesPerStep = settings.maxBounces + 1,
+			Velocity = bulletDirection * Defaults.bulletSpeed + movementVelocity,
+			Acceleration =  Defaults.bulletGravity * Defaults.bulletGravMult,
+			MaxFlyTime = Defaults.bulletMaxTime,
+			MaxFlyDistance = Defaults.bulletMaxDist,
+			MaxPiercesPerStep = Defaults.maxBounces + 1,
 			ProjectilePart = bulletPart,
 			RaycastParams = params,
 			RaycastFunction = SwiftCast.RaycastFunctions.Spherecast,
@@ -150,13 +150,13 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 
 			UserData = {
 				Bounces = 0,
-				Damage = settings.damage,
+				Damage = Defaults.damage,
 				LastHits = {},
 			},
 
 			OnHit = function(projectile, result, hasPierced)
 				local data = projectile.UserData
-				local enemy = result.Instance:FindFirstAncestorOfClass("Model")
+				local enemy = HelperUtils.findFirstAncestorWithTag(result.Instance, "Enemy")
 				local humanoid = enemy and enemy:FindFirstChildOfClass("Humanoid")
 				
 				-- Prevents bullet from hitting same enemy twice instantly
@@ -167,7 +167,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 					
 					if now - lastHit >= ENEMY_HIT_COOLDOWN then
 						data.LastHits[humanoid] = now
-						ProjectileUtils.damageHumanoid(result, data.Damage)
+						ProjectileUtils.damageHumanoid(humanoid, data.Damage)
 					end
 				end
 
@@ -177,17 +177,17 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 					
 					-- Reflect and bounce off surface
 					local reflectedVelocity = ProjectileUtils.getReflectedVelocity(velocity, normal)
-					projectile.Velocity = reflectedVelocity * settings.bounceDecay
+					projectile.Velocity = reflectedVelocity * Defaults.bounceDecay
 
 					-- Prevents sphere center from hitting same surface by moving immediately
-					local radius = settings.bulletSize.X / 2
+					local radius = Defaults.bulletSize.X / 2
 					projectile.Position = result.Position + normal * (radius + 0.01)
 					
 					-- Revert gravity after bouncing
-					projectile.Acceleration = settings.bulletGravity * 1
+					projectile.Acceleration = Defaults.bulletGravity * 1
 					
 					-- Adjust damage after bouncing
-					data.Damage = settings.bounceDamage
+					data.Damage = Defaults.bounceDamage
 				end
 			end,
 
@@ -195,7 +195,7 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 				local data = projectile.UserData
 				
 				-- Return if max bounces reached
-				if data.Bounces >= settings.maxBounces then
+				if data.Bounces >= Defaults.maxBounces then
 					return false
 				end
 				

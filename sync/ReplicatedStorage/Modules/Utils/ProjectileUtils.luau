@@ -1,14 +1,6 @@
 local ProjectileUtils = {}
 
-ProjectileUtils.damageHumanoid = function(rayResult, damage)
-	local hitPart = rayResult.Instance
-	if not hitPart then return end
-
-	local character = hitPart:FindFirstAncestorOfClass("Model")
-	if not character then return end
-
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-
+ProjectileUtils.damageHumanoid = function(humanoid, damage)
 	if humanoid and humanoid.Health > 0 then
 		humanoid:TakeDamage(damage)
 		print("Damaged humanoid:", humanoid, "for", damage, "damage.")
@@ -83,6 +75,14 @@ ProjectileUtils.getGumballTemplate = function(size)
 	trail.FaceCamera = true
 	trail.Enabled = false
 	trail.Parent = bulletTemplate
+	
+	local highlight = Instance.new("Highlight")
+	highlight.Adornee = bulletTemplate
+	highlight.FillTransparency = 1
+	highlight.OutlineColor = Color3.fromRGB(0, 0, 0)
+	highlight.OutlineTransparency = 0.25
+	highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+	highlight.Parent = bulletTemplate
 	
 	return bulletTemplate
 end

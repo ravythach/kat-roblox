@@ -8,9 +8,9 @@ local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
 local GumballGun = {}
 
 local tool = script.Parent
-local settings = Config.settings
+local defaults = Config.Defaults
 local fireSound = tool.FireSound
-local fireDelay = settings.fireDelay
+local fireDelay = defaults.fireDelay
 local isFiring = false
 local canFire = true
 

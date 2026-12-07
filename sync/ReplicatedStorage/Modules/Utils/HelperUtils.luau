@@ -20,4 +20,18 @@ HelperUtils.getMouseRay = function()
 	)
 end
 
+HelperUtils.findFirstAncestorWithTag = function(instance, tag)
+	local ancestor = instance.Parent
+
+	while ancestor do
+		if ancestor:HasTag(tag) then
+			return ancestor
+		end
+
+		ancestor = ancestor.Parent
+	end
+
+	return nil
+end
+
 return HelperUtils

@@ -1,6 +1,6 @@
 local GumballGunConfig = {}
 
-GumballGunConfig.settings = table.freeze({
+GumballGunConfig.Defaults = table.freeze({
 	damage = 5,
 	bounceDamage = 3,
 	fireDelay = 0.13,
@@ -17,7 +17,7 @@ GumballGunConfig.settings = table.freeze({
 	multiMaxSpread = 2, -- Used for multi-bullet spread
 	maxBounces = 10,
 	bounceDecay = 0.95,
-	projectileCount = 3,
+	projectileCount = 5,
 })
 
 GumballGunConfig.gumballColors = {
