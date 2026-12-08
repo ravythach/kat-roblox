@@ -18066,11 +18066,6 @@
           "guid": "16949"
         },
         {
-          "name": "Part",
-          "className": "Part",
-          "guid": "16956"
-        },
-        {
           "name": "Rig",
           "className": "Model",
           "guid": "15052",

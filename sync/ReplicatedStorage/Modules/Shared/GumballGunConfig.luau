@@ -15,6 +15,7 @@ GumballGunConfig.Defaults = table.freeze({
 	bulletMaxSpread = 1,
 	multiMinSpread = 0, -- Used for multi-bullet spread
 	multiMaxSpread = 3, -- Used for multi-bullet spread
+	canBounce = false,
 	maxBounces = 10,
 	bounceDecay = 0.95,
 	projectileCount = 1,
@@ -53,6 +54,19 @@ GumballGunConfig.Upgrades = {
 			Rare = {
 				displayName = "+20% Damage",
 				value = 0.20,
+			},
+		},
+	},
+	
+	Bounce = {
+		stat = "canBounce",
+		operation = "Boolean",
+		maxStacks = 1, -- for upgrade pool
+
+		rarities = {
+			Epic = {
+				displayName = "Gumball Bounce!",
+				value = true,
 			},
 		},
 	},

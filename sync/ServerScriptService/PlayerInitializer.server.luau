@@ -7,6 +7,14 @@ local ServerStorage = game:GetService("ServerStorage")
 local PhysicsService = game:GetService("PhysicsService")
 local SharedModules = RepStorage.Modules.Shared
 
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		PlayerService.Initialize(player)
+		initializeWeapons(player)
+		initializeCollisionGroups(character)
+	end)
+end)
+
 function initializeCollisionGroups(character)
 	--|| COLLISION GROUPS ||--
 	local collisionGroups = {
@@ -57,7 +65,8 @@ function initializeWeapons(player)
 	end
 
 	local weapon = backpack:FindFirstChildWhichIsA("Tool")
-	local weaponDefaults = table.clone(require(SharedModules[`{weapon.Name}Config`]).Defaults)
+	local weaponConfig = require(SharedModules[`{weapon.Name}Config`])
+	local weaponDefaults = table.clone(weaponConfig.Defaults)
 
 	local loadout = PlayerService.Data[player].Loadout
 	loadout.Weapon.Name = weapon.Name
@@ -65,15 +74,10 @@ function initializeWeapons(player)
 
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
 	
-	UpgradeService.ApplyUpgrade(player, require(SharedModules[`{weapon.Name}Config`]), "ProjectileCount", "Legendary")
-	UpgradeService.ApplyUpgrade(player, require(SharedModules[`{weapon.Name}Config`]), "ProjectileCount", "Legendary")
+	UpgradeService.ApplyUpgrade(player, weaponConfig, "ProjectileCount", "Legendary")
+	UpgradeService.ApplyUpgrade(player, weaponConfig, "Damage", "Common")
+	UpgradeService.ApplyUpgrade(player, weaponConfig, "Damage", "Common")
+	UpgradeService.ApplyUpgrade(player, weaponConfig, "Bounce", "Epic")
+	
 end
-
-Players.PlayerAdded:Connect(function(player)
-	player.CharacterAdded:Connect(function(character)
-		PlayerService.Initialize(player)
-		initializeWeapons(player)
-		initializeCollisionGroups(character)
-	end)
-end)
 

@@ -200,6 +200,8 @@ GumballGunServer.PrimaryFire = function(player, mouseRay)
 			CanPierce = function(projectile, result)
 				local data = projectile.UserData
 				
+				if not weaponStats.canBounce then return end
+				
 				-- Return if max bounces reached
 				if data.Bounces >= weaponStats.maxBounces then
 					return false

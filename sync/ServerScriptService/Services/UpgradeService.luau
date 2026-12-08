@@ -3,13 +3,13 @@ local PlayerService = require(ServerScriptService.Services.PlayerService)
 
 local UpgradeService = {}
 
-UpgradeService.ApplyUpgrade = function(player, config, upgradeName, rarity)
+UpgradeService.ApplyUpgrade = function(player, weaponConfig, upgradeName, rarity)
 	local data = PlayerService.Data[player]
 	if not data then return end
 
 	local playerWeapon = data.Loadout.Weapon
 
-	local configUpgrade = config.Upgrades[upgradeName]
+	local configUpgrade = weaponConfig.Upgrades[upgradeName]
 	if not configUpgrade then return end
 
 	local configRarity = configUpgrade.rarities[rarity]
@@ -26,7 +26,14 @@ UpgradeService.ApplyUpgrade = function(player, config, upgradeName, rarity)
 	playerUpgrade[rarity] = (playerUpgrade[rarity] or 0) + 1
 
 	-- Recalculate player's weapon stats
-	UpgradeService.RecalculateStats(playerWeapon, config)
+	UpgradeService.RecalculateStats(playerWeapon, weaponConfig)
+	
+	print(string.format(
+		"%s acquired: [%s] %s",
+		player.Name,
+		string.upper(rarity),
+		configRarity.displayName
+	))
 end
 
 UpgradeService.RecalculateStats = function(playerWeapon, config)
@@ -42,7 +49,13 @@ UpgradeService.RecalculateStats = function(playerWeapon, config)
 		-- e.g. 10% + 10% = 20% total stack value
 		for rarity, count in rarities do
 			local rarityValue = upgrade.rarities[rarity].value
-			totalStacksValue += rarityValue * count
+			
+			-- For boolean upgrades, ignore total stack value
+			if upgrade.operation == "Boolean" then
+				newStats[upgrade.stat] = rarityValue
+			else
+				totalStacksValue += rarityValue * count
+			end
 		end
 		
 		-- Calculate upgrade values based on flat or percentage operation
@@ -58,7 +71,8 @@ UpgradeService.RecalculateStats = function(playerWeapon, config)
 			newStats[stat] /= 1 + totalStacksValue
 		end
 	end
-
+	
+	
 	playerWeapon.Stats = newStats
 end
 
