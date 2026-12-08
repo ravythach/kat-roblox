@@ -66,6 +66,7 @@ function initializeWeapons(player)
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
 	
 	UpgradeService.ApplyUpgrade(player, require(SharedModules[`{weapon.Name}Config`]), "ProjectileCount", "Legendary")
+	UpgradeService.ApplyUpgrade(player, require(SharedModules[`{weapon.Name}Config`]), "ProjectileCount", "Legendary")
 end
 
 Players.PlayerAdded:Connect(function(player)

@@ -7,53 +7,59 @@ UpgradeService.ApplyUpgrade = function(player, config, upgradeName, rarity)
 	local data = PlayerService.Data[player]
 	if not data then return end
 
-	local weapon = data.Loadout.Weapon
+	local playerWeapon = data.Loadout.Weapon
 
-	local upgrade = config.Upgrades[upgradeName]
-	if not upgrade then return end
+	local configUpgrade = config.Upgrades[upgradeName]
+	if not configUpgrade then return end
 
-	local value = upgrade.values[rarity]
-	if not value then return end
+	local configRarity = configUpgrade.rarities[rarity]
+	if not rarity then return end
 
-	-- Initialize the acquired upgrade table
-	if not weapon.Upgrades[upgradeName] then
-		weapon.Upgrades[upgradeName] = {}
+	-- Initialize upgrade in Player Stats
+	if not playerWeapon.Upgrades[upgradeName] then
+		playerWeapon.Upgrades[upgradeName] = {}
 	end
 
-	-- Record the acquired upgrade
-	local acquired = weapon.Upgrades[upgradeName]
+	local playerUpgrade = playerWeapon.Upgrades[upgradeName]
+	
+	-- Add +1 upgrade stack to player's weapon
+	playerUpgrade[rarity] = (playerUpgrade[rarity] or 0) + 1
 
-	acquired[rarity] = (acquired[rarity] or 0) + 1
-
-	-- Recalculate the weapon stats
-	UpgradeService.RecalculateStats(weapon, config)
+	-- Recalculate player's weapon stats
+	UpgradeService.RecalculateStats(playerWeapon, config)
 end
 
-UpgradeService.RecalculateStats = function(weapon, config)
-	local stats = table.clone(config.Defaults)
+UpgradeService.RecalculateStats = function(playerWeapon, config)
+	-- Start with base stats before calculation
+	local newStats = table.clone(config.Defaults)
 
-	for upgradeName, rarities in weapon.Upgrades do
+	-- Loop through player upgrades
+	for upgradeName, rarities in playerWeapon.Upgrades do
 		local upgrade = config.Upgrades[upgradeName]
-		local totalValue = 0
-
+		local totalStacksValue = 0
+		
+		-- Loop through upgrade rarities and total up stack values
+		-- e.g. 10% + 10% = 20% total stack value
 		for rarity, count in rarities do
-			totalValue += upgrade.values[rarity] * count
+			local rarityValue = upgrade.rarities[rarity].value
+			totalStacksValue += rarityValue * count
 		end
-
+		
+		-- Calculate upgrade values based on flat or percentage operation
 		local stat = upgrade.stat
 
-		if upgrade.operation == "Percent" then
-			stats[stat] *= 1 + totalValue
+		if upgrade.operation == "PercentUp" then
+			newStats[stat] *= 1 + totalStacksValue
 
 		elseif upgrade.operation == "Add" then
-			stats[stat] += totalValue
+			newStats[stat] += totalStacksValue
 
-		elseif upgrade.operation == "InversePercent" then
-			stats[stat] /= 1 + totalValue
+		elseif upgrade.operation == "PercentDown" then
+			newStats[stat] /= 1 + totalStacksValue
 		end
 	end
 
-	weapon.Stats = stats
+	playerWeapon.Stats = newStats
 end
 
 return UpgradeService

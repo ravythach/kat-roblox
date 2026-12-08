@@ -13,35 +13,12 @@ GumballGunConfig.Defaults = table.freeze({
 	bulletSpread = true,
 	bulletMinSpread = 0,
 	bulletMaxSpread = 1,
-	multiMinSpread = 1, -- Used for multi-bullet spread
-	multiMaxSpread = 2, -- Used for multi-bullet spread
+	multiMinSpread = 0, -- Used for multi-bullet spread
+	multiMaxSpread = 3, -- Used for multi-bullet spread
 	maxBounces = 10,
 	bounceDecay = 0.95,
 	projectileCount = 1,
 })
-
-GumballGunConfig.Upgrades = {
-	Damage = {
-		stat = "damage",
-		operation = "Percent",
-
-		values = {
-			Common = 0.10,
-			Uncommon = 0.15,
-			Rare = 0.20,
-		},
-	},
-	
-	ProjectileCount = {
-		stat = "projectileCount",
-		operation = "Add",
-
-		values = {
-			Rare = 1,
-			Legendary = 2,
-		},
-	},
-}
 
 GumballGunConfig.gumballColors = {
 	Color3.fromRGB(255, 75, 90),
@@ -54,6 +31,49 @@ GumballGunConfig.gumballColors = {
 	Color3.fromRGB(190, 110, 255),
 	Color3.fromRGB(255, 145, 200),
 	Color3.fromRGB(255, 255, 255),
+}
+
+GumballGunConfig.Upgrades = {
+	Damage = {
+		stat = "damage",
+		operation = "PercentUp",
+		maxStacks = 3, -- for upgrade pool
+
+		rarities = {
+			Common = {
+				displayName = "+10% Damage",
+				value = 0.10,
+			},
+
+			Uncommon = {
+				displayName = "+15% Damage",
+				value = 0.15,
+			},
+
+			Rare = {
+				displayName = "+20% Damage",
+				value = 0.20,
+			},
+		},
+	},
+	
+	ProjectileCount = {
+		stat = "projectileCount",
+		operation = "Add",
+		maxStacks = 1, -- for upgrade pool
+
+		rarities = {
+			Rare = {
+				displayName = "+1 Gumball",
+				value = 1,
+			},
+			
+			Legendary = {
+				displayName = "+2 Gumball",
+				value = 2,
+			},
+		},
+	},
 }
 
 return GumballGunConfig
