@@ -58,10 +58,10 @@ end
 
 function initializeWeapons(player)
 	local backpack = player:WaitForChild("Backpack")
-	local tools = ServerStorage.Tools:GetChildren()
+	local weapons = ServerStorage.Weapons:GetChildren()
 
-	for _, tool in ipairs(tools) do
-		tool:Clone().Parent = backpack
+	for _, weaponTool in ipairs(weapons) do
+		weaponTool:Clone().Parent = backpack
 	end
 
 	local weapon = backpack:FindFirstChildWhichIsA("Tool")
@@ -69,7 +69,7 @@ function initializeWeapons(player)
 	local weaponDefaults = table.clone(weaponConfig.Defaults)
 
 	local loadout = PlayerService.Data[player].Loadout
-	loadout.Weapon.Name = weapon.Name
+	loadout.Weapon.Name = weaponDefaults.name
 	loadout.Weapon.Stats = table.clone(weaponDefaults)
 
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)

@@ -1,6 +1,7 @@
 local GumballGunConfig = {}
 
 GumballGunConfig.Defaults = table.freeze({
+	name = "Gumball Gun",
 	damage = 5,
 	bounceDamage = 3,
 	fireDelay = 0.13,
