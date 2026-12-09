@@ -313,6 +313,21 @@
               "guid": "13160",
               "children": [
                 {
+                  "name": "Abilities",
+                  "className": "Folder",
+                  "guid": "8506130",
+                  "children": [
+                    {
+                      "name": "BoomerangClient",
+                      "className": "ModuleScript",
+                      "guid": "8506305",
+                      "filePaths": [
+                        "sync/ReplicatedStorage/Modules/Client/Abilities/BoomerangClient.luau"
+                      ]
+                    }
+                  ]
+                },
+                {
                   "name": "CameraConfig",
                   "className": "ModuleScript",
                   "guid": "15320",

@@ -51,6 +51,7 @@ end
 	Right-Click | Secondary Fire
 	Left-Shift  | Sprint
 	Key: 1		| Activate Ability 1 (Boomerang)
+	Key: 2		| Activate Ability 2 (GloveStick)
 	
 -----------------------------------------]]
 
@@ -78,6 +79,11 @@ UIS.InputBegan:Connect(function(input, gpe)
 	-- Key: 1
 	if input.KeyCode == Enum.KeyCode.One then
 		PlayerActions.ActivateAbility(1)
+	end
+	
+	-- Key: 2
+	if input.KeyCode == Enum.KeyCode.Two then
+		PlayerActions.ActivateAbility(2)
 	end
 	
 end)

@@ -109,7 +109,7 @@ function initializeAbilities(player, abilitiesFolder)
 	-- These would be equipped somewhere from menu
 	local equippedAbilities = {
 		"Boomerang",
-		"DeezNuts",
+		"GloveStick",
 		nil,
 	}
 
