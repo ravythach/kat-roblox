@@ -1,6 +1,7 @@
 local UIS = game:GetService("UserInputService")
 local RS = game:GetService("ReplicatedStorage")
 local CS = game:GetService("CollectionService")
+local StarterGui = game:GetService("StarterGui")
 local player = game:GetService("Players").LocalPlayer
 local events = RS.Events
 local PlayerActions = require(RS.Modules.Client.PlayerActions)
@@ -49,9 +50,12 @@ end
 	Left-Click	| Primary Fire
 	Right-Click | Secondary Fire
 	Left-Shift  | Sprint
-	Key: B		| Boomerang
+	Key: 1		| Activate Ability 1 (Boomerang)
 	
 -----------------------------------------]]
+
+-- Disable hotbar
+StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
 
 UIS.InputBegan:Connect(function(input, gpe)
 	if gpe then return end
@@ -71,8 +75,8 @@ UIS.InputBegan:Connect(function(input, gpe)
 		dashEvent:FireServer()
 	end
 	
-	-- Key: B
-	if input.KeyCode == Enum.KeyCode.B then
+	-- Key: 1
+	if input.KeyCode == Enum.KeyCode.One then
 		boomerangEvent:FireServer(getMouseHitPosition())
 	end
 	

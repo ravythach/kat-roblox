@@ -83,6 +83,11 @@ function initializeWeapon(player)
 	end
 
 	local weapon = backpack:FindFirstChildWhichIsA("Tool")
+	local character = player.Character
+	local humanoid = character:WaitForChild("Humanoid")
+	humanoid:EquipTool(weapon)
+	weapon.CanBeDropped = false
+	
 	local weaponConfig = require(SharedModules[`{weapon.Name}Config`])
 	local weaponDefaults = table.clone(weaponConfig.Defaults)
 
@@ -100,3 +105,19 @@ function initializeWeapon(player)
 	return weaponDefaults.displayName
 end
 
+function initializeAbilities(player, abilitiesFolder)
+	local equippedAbilities = {
+		"Boomerang",
+		nil,
+		nil,
+	}
+
+	local loadout = PlayerService.Data[player].Loadout
+
+	for i, abilityName in ipairs(equippedAbilities) do
+		local slot = Instance.new("StringValue")
+		slot.Name = "Slot" .. i
+		slot.Value = abilityName
+		slot.Parent = abilitiesFolder
+	end
+end

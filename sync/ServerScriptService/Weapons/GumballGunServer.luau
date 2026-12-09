@@ -9,7 +9,7 @@ local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
 local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
 local Defaults = Config.Defaults
 
-local GumballGunServer = {}
+local GumballGun = {}
 
 local lastFire = {} 			-- Fire cooldowns for each player
 local FIRE_TOLERANCE = 0.015 	-- Allows server to file a little earlier to compensate for ping
@@ -62,7 +62,7 @@ local function getBulletPart(origin, bulletSize)
 end
 
 --|| PRIMARY FIRE FUNCTION ||--
-GumballGunServer.PrimaryFire = function(player, mouseRay)
+GumballGun.PrimaryFire = function(player, mouseRay)
 	local character = player.Character
 	if not character then return end
 	
@@ -246,4 +246,4 @@ Players.PlayerRemoving:Connect(function(player)
 	lastFire[player] = nil
 end)
 
-return GumballGunServer
+return GumballGun

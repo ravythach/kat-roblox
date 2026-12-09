@@ -38,5 +38,6 @@ PlayerActions.SecondaryFire = function(mouseDown)
 	end
 end
 
+-- Ability Actions --
 
 return PlayerActions
