@@ -120,7 +120,7 @@ function initializeAbilities(player, abilitiesFolder)
 		if not abilityName then continue end
 		
 		local slot = Instance.new("StringValue")
-		slot.Name = "Ability " .. i .. ": " .. abilityName
+		slot.Name = `Slot{i}`
 		slot.Value = abilityName
 		slot.Parent = abilitiesFolder
 		
