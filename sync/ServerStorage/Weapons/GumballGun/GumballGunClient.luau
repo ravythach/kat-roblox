@@ -72,6 +72,7 @@ GumballGun.SecondaryFire = function(mouseDown)
 end
 
 weapon.Unequipped:Connect(function()
+	PlayerCamera.ChangeFOV(CameraConfig.FOV)
 	isFiring = false
 end)
 
