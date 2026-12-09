@@ -20232,12 +20232,12 @@
         {
           "name": "SpawnArea",
           "className": "SpawnLocation",
-          "guid": "18463",
+          "guid": "5413974",
           "children": [
             {
               "name": "Decal",
               "className": "Decal",
-              "guid": "12862"
+              "guid": "5413973"
             }
           ]
         },

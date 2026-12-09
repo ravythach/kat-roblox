@@ -39,5 +39,11 @@ PlayerActions.SecondaryFire = function(mouseDown)
 end
 
 -- Ability Actions --
+PlayerActions.ActivateAbility = function(abilitySlot)
+	local abilitiesFolder = player.WaitForChild("Loadout").Abilities
+	if not abilitiesFolder then return end
+	
+	print(abilitiesFolder)
+end
 
 return PlayerActions

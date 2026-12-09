@@ -77,7 +77,7 @@ UIS.InputBegan:Connect(function(input, gpe)
 	
 	-- Key: 1
 	if input.KeyCode == Enum.KeyCode.One then
-		boomerangEvent:FireServer(getMouseHitPosition())
+		PlayerActions.ActivateAbility(1)
 	end
 	
 end)

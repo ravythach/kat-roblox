@@ -14,6 +14,8 @@ PlayerService.Initialize = function(player)
 				Stats = {},
 				Upgrades = {},
 			},
+			
+			Abilities = {}
 		},
 	}
 end

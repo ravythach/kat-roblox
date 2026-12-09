@@ -60,21 +60,22 @@ function initializeLoadout(player)
 	local loadoutFolder = Instance.new("Folder")
 	loadoutFolder.Name = "Loadout"
 	
-	-- Initialize weapon in server and client
+	-- Initialize weapon in client and server
 	local weaponString = Instance.new("StringValue")
 	weaponString.Name = "Weapon"
-	weaponString.Value = initializeWeapon(player)
 	weaponString.Parent = loadoutFolder
+	initializeWeapon(player, weaponString)
 	
-	-- Initialize abilities in server and client
+	-- Initialize abilities in client and server
 	local abilitiesFolder = Instance.new("Folder")
 	abilitiesFolder.Name = "Abilities"
 	abilitiesFolder.Parent = loadoutFolder
+	initializeAbilities(player, abilitiesFolder)
 	
 	loadoutFolder.Parent = player
 end
 
-function initializeWeapon(player)
+function initializeWeapon(player, weaponString)
 	local backpack = player:WaitForChild("Backpack")
 	local weapons = ServerStorage.Weapons:GetChildren()
 
@@ -90,34 +91,41 @@ function initializeWeapon(player)
 	
 	local weaponConfig = require(SharedModules[`{weapon.Name}Config`])
 	local weaponDefaults = table.clone(weaponConfig.Defaults)
+	weaponString.Value = weaponDefaults.displayName
 
 	local loadout = PlayerService.Data[player].Loadout
 	loadout.Weapon.Name = weapon.Name
 	loadout.Weapon.Stats = table.clone(weaponDefaults)
 
-	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
+	print("Weapon: " .. loadout.Weapon.Name)
 	
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "ProjectileCount", "Legendary")
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "Damage", "Common")
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "Damage", "Common")
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "Bounce", "Epic")
-	
-	return weaponDefaults.displayName
 end
 
 function initializeAbilities(player, abilitiesFolder)
+	-- These would be equipped somewhere from menu
 	local equippedAbilities = {
 		"Boomerang",
-		nil,
+		"DeezNuts",
 		nil,
 	}
 
 	local loadout = PlayerService.Data[player].Loadout
+	local abilities = loadout.Abilities
 
 	for i, abilityName in ipairs(equippedAbilities) do
+		if not abilityName then continue end
+		
 		local slot = Instance.new("StringValue")
-		slot.Name = "Slot" .. i
+		slot.Name = "Ability " .. i .. ": " .. abilityName
 		slot.Value = abilityName
 		slot.Parent = abilitiesFolder
+		
+		abilities[i] = abilityName
 	end
+	
+	print(abilities)
 end
