@@ -10,7 +10,7 @@ local SharedModules = RepStorage.Modules.Shared
 Players.PlayerAdded:Connect(function(player)
 	player.CharacterAdded:Connect(function(character)
 		PlayerService.Initialize(player)
-		initializeWeapons(player)
+		initializeLoadout(player)
 		initializeCollisionGroups(character)
 	end)
 end)
@@ -56,7 +56,25 @@ function initializeCollisionGroups(character)
 	end)
 end
 
-function initializeWeapons(player)
+function initializeLoadout(player)
+	local loadoutFolder = Instance.new("Folder")
+	loadoutFolder.Name = "Loadout"
+	
+	-- Initialize weapon in server and client
+	local weaponString = Instance.new("StringValue")
+	weaponString.Name = "Weapon"
+	weaponString.Value = initializeWeapon(player)
+	weaponString.Parent = loadoutFolder
+	
+	-- Initialize abilities in server and client
+	local abilitiesFolder = Instance.new("Folder")
+	abilitiesFolder.Name = "Abilities"
+	abilitiesFolder.Parent = loadoutFolder
+	
+	loadoutFolder.Parent = player
+end
+
+function initializeWeapon(player)
 	local backpack = player:WaitForChild("Backpack")
 	local weapons = ServerStorage.Weapons:GetChildren()
 
@@ -69,7 +87,7 @@ function initializeWeapons(player)
 	local weaponDefaults = table.clone(weaponConfig.Defaults)
 
 	local loadout = PlayerService.Data[player].Loadout
-	loadout.Weapon.Name = weaponDefaults.name
+	loadout.Weapon.Name = weapon.Name
 	loadout.Weapon.Stats = table.clone(weaponDefaults)
 
 	print("Weapon: " .. PlayerService.Data[player].Loadout.Weapon.Name)
@@ -79,5 +97,6 @@ function initializeWeapons(player)
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "Damage", "Common")
 	UpgradeService.ApplyUpgrade(player, weaponConfig, "Bounce", "Epic")
 	
+	return weaponDefaults.displayName
 end
 

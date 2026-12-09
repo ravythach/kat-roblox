@@ -572,6 +572,11 @@
               "guid": "13183",
               "children": [
                 {
+                  "name": "ActivateAbility",
+                  "className": "RemoteEvent",
+                  "guid": "2600271"
+                },
+                {
                   "name": "Boomerang",
                   "className": "Folder",
                   "guid": "13185",
@@ -686,6 +691,14 @@
           "guid": "13188",
           "children": [
             {
+              "name": "AbilityService",
+              "className": "Script",
+              "guid": "18433",
+              "filePaths": [
+                "sync/ServerScriptService/Services/AbilityService.server.luau"
+              ]
+            },
+            {
               "name": "PlayerService",
               "className": "ModuleScript",
               "guid": "15327",
@@ -704,7 +717,7 @@
             {
               "name": "WeaponService",
               "className": "Script",
-              "guid": "18433",
+              "guid": "2600224",
               "filePaths": [
                 "sync/ServerScriptService/Services/WeaponService.server.luau"
               ]
@@ -4899,11 +4912,6 @@
               ]
             }
           ]
-        },
-        {
-          "name": "Tools",
-          "className": "Folder",
-          "guid": "13536"
         },
         {
           "name": "Weapons",

@@ -11,11 +11,15 @@ local GumballGunServer = require(ServerScriptService.Weapons.GumballGunServer)
 -----------------------------------------
 
 primaryFireRemote.OnServerEvent:Connect(function(player, mouseRay)
-	GumballGunServer.PrimaryFire(player, mouseRay)
+	local weaponName = PlayerService.Data[player].Loadout.Weapon.Name
+	local weaponModule = require(ServerScriptService.Weapons[`{weaponName}Server`])
+	weaponModule.PrimaryFire(player, mouseRay)
 end)
 
 secondaryFireRemote.OnServerEvent:Connect(function(player, mouseRay)
-	GumballGunServer.SecondaryFire(player, mouseRay)
+	local weaponName = PlayerService.Data[player].Loadout.Weapon.Name
+	local weaponModule = require(ServerScriptService.Weapons[`{weaponName}Server`])
+	weaponModule.SecondaryFire(player, mouseRay)
 end)
 
 getWeaponStatsRemote.OnServerInvoke = function(player)
