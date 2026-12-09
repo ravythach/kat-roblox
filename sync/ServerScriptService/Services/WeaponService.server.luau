@@ -7,17 +7,17 @@ local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
 
 -----------------------------------------
 
-primaryFireRemote.OnServerEvent:Connect(function(player, mouseRay)
+primaryFireRemote.OnServerEvent:Connect(function(player, mouseRay, ...)
 	local weaponName = PlayerService.Data[player].Loadout.Weapon.Name
 	
 	local weaponModule = require(ServerScriptService.Weapons[`{weaponName}Server`])
-	weaponModule.PrimaryFire(player, mouseRay)
+	weaponModule.PrimaryFire(player, mouseRay, ...)
 end)
 
-secondaryFireRemote.OnServerEvent:Connect(function(player, mouseRay)
+secondaryFireRemote.OnServerEvent:Connect(function(player, mouseRay, ...)
 	local weaponName = PlayerService.Data[player].Loadout.Weapon.Name
 	local weaponModule = require(ServerScriptService.Weapons[`{weaponName}Server`])
-	weaponModule.SecondaryFire(player, mouseRay)
+	weaponModule.SecondaryFire(player, mouseRay, ...)
 end)
 
 getWeaponStatsRemote.OnServerInvoke = function(player)

@@ -324,6 +324,22 @@
                       "filePaths": [
                         "sync/ReplicatedStorage/Modules/Client/Abilities/BoomerangClient.luau"
                       ]
+                    },
+                    {
+                      "name": "DashClient",
+                      "className": "ModuleScript",
+                      "guid": "16677432",
+                      "filePaths": [
+                        "sync/ReplicatedStorage/Modules/Client/Abilities/DashClient.luau"
+                      ]
+                    },
+                    {
+                      "name": "GloveStickClient",
+                      "className": "ModuleScript",
+                      "guid": "16403762",
+                      "filePaths": [
+                        "sync/ReplicatedStorage/Modules/Client/Abilities/GloveStickClient.luau"
+                      ]
                     }
                   ]
                 },
@@ -366,6 +382,14 @@
               "className": "Folder",
               "guid": "13159",
               "children": [
+                {
+                  "name": "BoomerangConfig",
+                  "className": "ModuleScript",
+                  "guid": "10168981",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/Modules/Shared/BoomerangConfig.luau"
+                  ]
+                },
                 {
                   "name": "GumballGunConfig",
                   "className": "ModuleScript",
@@ -614,6 +638,11 @@
                       "guid": "18395"
                     }
                   ]
+                },
+                {
+                  "name": "GetAbilityStats",
+                  "className": "RemoteFunction",
+                  "guid": "18400"
                 }
               ]
             },
@@ -625,7 +654,7 @@
                 {
                   "name": "GetWeaponStats",
                   "className": "RemoteFunction",
-                  "guid": "18400"
+                  "guid": "10169187"
                 },
                 {
                   "name": "PrimaryFire",
@@ -651,7 +680,33 @@
         {
           "name": "Abilities",
           "className": "Folder",
-          "guid": "13190"
+          "guid": "13190",
+          "children": [
+            {
+              "name": "BoomerangServer",
+              "className": "ModuleScript",
+              "guid": "10169374",
+              "filePaths": [
+                "sync/ServerScriptService/Abilities/BoomerangServer.luau"
+              ]
+            },
+            {
+              "name": "DashServer",
+              "className": "ModuleScript",
+              "guid": "16677611",
+              "filePaths": [
+                "sync/ServerScriptService/Abilities/DashServer.luau"
+              ]
+            },
+            {
+              "name": "GloveStickServer",
+              "className": "ModuleScript",
+              "guid": "16403720",
+              "filePaths": [
+                "sync/ServerScriptService/Abilities/GloveStickServer.luau"
+              ]
+            }
+          ]
         },
         {
           "name": "BoomerangServer",

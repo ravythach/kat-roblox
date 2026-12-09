@@ -110,7 +110,7 @@ function initializeAbilities(player, abilitiesFolder)
 	local equippedAbilities = {
 		"Boomerang",
 		"GloveStick",
-		nil,
+		"Dash",
 	}
 
 	local loadout = PlayerService.Data[player].Loadout

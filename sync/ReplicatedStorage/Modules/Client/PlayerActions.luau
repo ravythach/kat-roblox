@@ -58,7 +58,7 @@ end
 PlayerActions.ActivateAbility = function(slotNumber)
 	local ability = getActivatedAbility(slotNumber)
 	
-	ability:ActivateAbility()
+	ability.ActivateAbility(slotNumber)
 end
 
 return PlayerActions

@@ -1,11 +1,15 @@
 local ServerScriptService = game:GetService("ServerScriptService")
 local RepStorage = game:GetService("ReplicatedStorage")
 local PlayerService = require(ServerScriptService.Services.PlayerService)
-local primaryFireRemote = RepStorage.Remotes.Weapons.PrimaryFire
-local secondaryFireRemote = RepStorage.Remotes.Weapons.SecondaryFire
-local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
-
--- REQUIRED WEAPON SERVER SCRIPTS HERE --
+local activateAbilityRemote = RepStorage.Remotes.Abilities.ActivateAbility
+local getAbilityStatsRemote = RepStorage.Remotes.Abilities.GetAbilityStats
 
 -----------------------------------------
 
+activateAbilityRemote.OnServerEvent:Connect(function(player, slotNumber, ...)
+	local abilities = PlayerService.Data[player].Loadout.Abilities
+	local abilityName = abilities[slotNumber]
+	
+	local abilityModule = require(ServerScriptService.Abilities[`{abilityName}Server`])
+	abilityModule.ActivateAbility(player, ...)
+end)

@@ -7,9 +7,7 @@ local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
 local PlayerCamera = require(RepStorage.Modules.Client.PlayerCamera)
 local CameraConfig = require(RepStorage.Modules.Client.CameraConfig)
 
-
 local weapon = script.Parent
-local weaponName = "Gumball Gun"
 local weaponStats = getWeaponStatsRemote:InvokeServer()
 local fireSound = weapon.FireSound
 local fireDelay = weaponStats.fireDelay
