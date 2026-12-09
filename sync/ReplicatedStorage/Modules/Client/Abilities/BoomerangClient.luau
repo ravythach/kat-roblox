@@ -15,7 +15,14 @@ Boomerang.ActivateAbility = function(slotNumber)
 	if not abilitySlot then return end
 	if script.Name ~= `{abilitySlot.Value}Client` then return end
 	
-	PlayerAnimations.throwBoomerang(player)
+	---| MAIN LOGIC |---
+	PlayerAnimations.ThrowBoomerang(player)
+	
+	
+
+
+	
+	
 	
 	activateAbilityRemote:FireServer(slotNumber)
 end

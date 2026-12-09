@@ -220,14 +220,7 @@
                       "guid": "13181"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "name": "Melee",
-              "className": "Folder",
-              "guid": "13167",
-              "children": [
+                },
                 {
                   "name": "GloveStick",
                   "className": "Folder",
@@ -388,6 +381,22 @@
                   "guid": "10168981",
                   "filePaths": [
                     "sync/ReplicatedStorage/Modules/Shared/BoomerangConfig.luau"
+                  ]
+                },
+                {
+                  "name": "DashConfig",
+                  "className": "ModuleScript",
+                  "guid": "16954317",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/Modules/Shared/DashConfig.luau"
+                  ]
+                },
+                {
+                  "name": "GloveStickConfig",
+                  "className": "ModuleScript",
+                  "guid": "16954306",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/Modules/Shared/GloveStickConfig.luau"
                   ]
                 },
                 {

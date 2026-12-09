@@ -1,4 +1,10 @@
+local RepStorage = game:GetService("ReplicatedStorage")
+local BoomerangAssets = RepStorage.Assets.Abilities.Boomerang
+
 local BoomerangConfig = {}
+
+BoomerangConfig.Sounds = BoomerangAssets.Sounds
+BoomerangConfig.Animations = BoomerangAssets.Animations
 
 BoomerangConfig.Defaults = table.freeze({
 	displayName = "Boomerang",

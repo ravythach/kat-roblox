@@ -1,55 +1,65 @@
+local RepStorage = game:GetService("ReplicatedStorage")
+local SharedModules = RepStorage.Modules.Shared
 local PlayerAnimations = {}
-local assetsFolder = game:GetService("ReplicatedStorage").Assets
 
---[[ ANIMATIONS SETUP
+--[[---- ANIMATION SETUP
 	In a different script:
+		local RepStorage = game:GetService("ReplicatedStorage")
 		local PlayerAnimations = require(RS.Modules.PlayerAnimations)
+		PlayerAnimations.AnimationName(player)
+		
 	In this script:
-		PlayerAnimations.animationName(player) --> Use camelCase
-]]
+		PlayerAnimations.AnimationName(player) = function(player)
+			-- Animation logic
+		end
+-------------------------------------------------------------------]]
 
-PlayerAnimations.throwBoomerang = function(player)
+PlayerAnimations.ThrowBoomerang = function(player)
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoid = character:WaitForChild("Humanoid")
 	
 	-- Load animation
-	local animation = assetsFolder.Abilities.Boomerang.Animations.ThrowBoomerang
+	local config = require(RepStorage.Modules.Shared.BoomerangConfig)
+	local animation = config.Animations.ThrowBoomerang
 	local animationTrack = humanoid:LoadAnimation(animation)
 	animationTrack.Looped = false
 	animationTrack:Play()
 	animationTrack:AdjustSpeed(2.7)
 end
 
-PlayerAnimations.catchBoomerang = function(player)
+PlayerAnimations.CatchBoomerang = function(player)
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoid = character:WaitForChild("Humanoid")
 
 	-- Load animation
-	local animation = assetsFolder.Abilities.Boomerang.Animations.CatchBoomerang
+	local config = require(RepStorage.Modules.Shared.BoomerangConfig)
+	local animation = config.Animations.CatchBoomerang
 	local animationTrack = humanoid:LoadAnimation(animation)
 	animationTrack.Looped = false
 	animationTrack:Play()
 	animationTrack:AdjustSpeed(1.7)
 end
 
-PlayerAnimations.gloveSlap = function(player)
+PlayerAnimations.GloveSlap = function(player)
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoid = character:WaitForChild("Humanoid")
 
 	-- Load animation
-	local animation = assetsFolder.Melee.GloveStick.Animations.GloveSlap
+	local config = require(RepStorage.Modules.Shared.GloveStickConfig)
+	local animation = config.Animations.GloveSlap
 	local animationTrack = humanoid:LoadAnimation(animation)
 	animationTrack.Looped = false
 	animationTrack:Play()
 	animationTrack:AdjustSpeed(1)
 end
 
-PlayerAnimations.startDash = function(player)
+PlayerAnimations.StartDash = function(player)
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoid = character:WaitForChild("Humanoid")
 
 	-- Load animation
-	local animation = assetsFolder.Abilities.Dash.Animations.StartDash
+	local config = require(RepStorage.Modules.Shared.DashConfig)
+	local animation = config.Animations.StartDash
 	local animationTrack = humanoid:LoadAnimation(animation)
 	animationTrack.Looped = false
 	animationTrack:Play()

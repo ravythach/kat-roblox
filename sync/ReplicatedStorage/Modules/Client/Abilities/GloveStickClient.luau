@@ -15,6 +15,13 @@ GloveStick.ActivateAbility = function(slotNumber)
 	if not abilitySlot then return end
 	if script.Name ~= `{abilitySlot.Value}Client` then return end
 	
+	---| MAIN LOGIC |---
+	
+	
+	
+	
+	
+	
 	activateAbilityRemote:FireServer(slotNumber)
 end
 
