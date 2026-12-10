@@ -51,6 +51,7 @@ ProjectileUtils.getGumballTemplate = function(size)
 	bulletTemplate.CanCollide = false
 	bulletTemplate.CanTouch = false
 	bulletTemplate.CanQuery = false
+	bulletTemplate.CastShadow = false
 	bulletTemplate.Archivable = true
 
 	bulletTemplate.Material = Enum.Material.SmoothPlastic
@@ -76,14 +77,15 @@ ProjectileUtils.getGumballTemplate = function(size)
 	trail.Enabled = false
 	trail.Parent = bulletTemplate
 	
+	--[[]]
 	local highlight = Instance.new("Highlight")
 	highlight.Adornee = bulletTemplate
 	highlight.FillTransparency = 1
 	highlight.OutlineColor = Color3.fromRGB(0, 0, 0)
-	highlight.OutlineTransparency = 0.25
+	highlight.OutlineTransparency = 0.50
 	highlight.DepthMode = Enum.HighlightDepthMode.Occluded
 	highlight.Parent = bulletTemplate
-	
+	--]]
 	return bulletTemplate
 end
 

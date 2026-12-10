@@ -12,7 +12,7 @@ Players.PlayerAdded:Connect(function(player)
 		PlayerService.Initialize(player)
 		initializeLoadout(player)
 		initializeCollisionGroups(character)
-	end)
+	end)	
 end)
 
 function initializeCollisionGroups(character)
@@ -73,6 +73,7 @@ function initializeLoadout(player)
 	initializeAbilities(player, abilitiesFolder)
 	
 	loadoutFolder.Parent = player
+	print(PlayerService.Data[player].Loadout)
 end
 
 function initializeWeapon(player, weaponString)
@@ -124,8 +125,14 @@ function initializeAbilities(player, abilitiesFolder)
 		slot.Value = abilityName
 		slot.Parent = abilitiesFolder
 		
-		abilities[i] = abilityName
+		local abilityConfig = require(SharedModules[`{abilityName}Config`])
+		local abilityDefaults = table.clone(abilityConfig.Defaults)
+		
+		local playerAbility = {}
+		playerAbility.Name = abilityName
+		playerAbility.Stats = table.clone(abilityDefaults)
+		playerAbility.Upgrades = {}
+		
+		abilities[i] = playerAbility
 	end
-	
-	print(abilities)
 end

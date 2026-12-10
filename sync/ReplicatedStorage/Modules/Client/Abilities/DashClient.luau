@@ -26,6 +26,8 @@ Dash.ActivateAbility = function(slotNumber)
 	if not abilitySlot then return end
 	if script.Name ~= `{abilitySlot.Value}Client` then return end
 	
+	local abilityStats = getAbilityStatsRemote:InvokeServer(slotNumber)
+	
 	---| MAIN LOGIC |---
 	local character = player.Character
 	if not character then return end
@@ -61,7 +63,7 @@ Dash.ActivateAbility = function(slotNumber)
 		dashDirection = rootPart.CFrame.LookVector
 	end
 	
-	dashVelocity.VectorVelocity = dashDirection * Defaults.dashSpeed
+	dashVelocity.VectorVelocity = dashDirection * abilityStats.dashSpeed
 	dashVelocity.Parent = rootPart
 	
 	-- Dash Active
@@ -69,11 +71,11 @@ Dash.ActivateAbility = function(slotNumber)
 	activateAbilityRemote:FireServer(slotNumber)
 	PlayerAnimations.StartDash(player)
 	playRandomDashSound()
-	task.wait(Defaults.dashDuration)
+	task.wait(abilityStats.dashDuration)
 	
 	-- Cooldown
 	dashVelocity:Destroy()
-	task.wait(Defaults.dashCooldown)
+	task.wait(abilityStats.dashCooldown)
 	debounce = false
 end
 

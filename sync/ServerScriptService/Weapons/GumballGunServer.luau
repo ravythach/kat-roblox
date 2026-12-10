@@ -34,7 +34,8 @@ local bulletCache = PartCache.new(
 --|| HELPER FUNCTIONS ||--
 local function getBulletPart(origin, bulletSize)
     local bullet = bulletCache:GetPart()
-    local bulletTrail = bullet:FindFirstChildOfClass("Trail")
+	local bulletTrail = bullet:FindFirstChildOfClass("Trail")
+	local bulletHighlight = bullet:FindFirstChildOfClass("Highlight")
 
     -- Disable trail before moving the bullet
     if bulletTrail then
@@ -51,9 +52,10 @@ local function getBulletPart(origin, bulletSize)
 	-- Set bullet size
 	bullet.Size = bulletSize or Defaults.bulletSize
 
-    -- Initialize trail
+    -- Initialize trail and highlight colors
     if bulletTrail then
-        bulletTrail.Color = ColorSequence.new(randomColor)
+		bulletTrail.Color = ColorSequence.new(randomColor)
+		bulletHighlight.OutlineColor = randomColor
         bulletTrail:Clear()
         bulletTrail.Enabled = true
     end
