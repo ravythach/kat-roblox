@@ -1,5 +1,6 @@
 local RepStorage = game:GetService("ReplicatedStorage")
 local BoomerangAssets = RepStorage.Assets.Abilities.Boomerang
+local PlayerActions = require(RepStorage.Modules.Client.PlayerActions)
 
 local BoomerangConfig = {}
 

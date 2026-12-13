@@ -1,7 +1,8 @@
-local RepStorage = game:GetService("ReplicatedStorage")
-local activateAbilityRemote = RepStorage.Remotes.Abilities.ActivateAbility
-local getAbilityStatsRemote = RepStorage.Remotes.Abilities.GetAbilityStats
-local PlayerAnimations = require(RepStorage.Modules.Client.PlayerAnimations)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local activateAbilityRemote = ReplicatedStorage.Remotes.Abilities.ActivateAbility
+local getAbilityStatsRemote = ReplicatedStorage.Remotes.Abilities.GetAbilityStats
+local HelperUtils = require(ReplicatedStorage.Modules.Utils.HelperUtils)
+local PlayerAnimations = require(ReplicatedStorage.Modules.Client.PlayerAnimations)
 
 local player = game:GetService("Players").LocalPlayer
 
@@ -16,15 +17,9 @@ Boomerang.ActivateAbility = function(slotNumber)
 	if script.Name ~= `{abilitySlot.Value}Client` then return end
 	
 	---| MAIN LOGIC |---
+	local mouseRay = HelperUtils.getMouseRay()
 	PlayerAnimations.ThrowBoomerang(player)
-	
-	
-
-
-	
-	
-	
-	activateAbilityRemote:FireServer(slotNumber)
+	activateAbilityRemote:FireServer(slotNumber, mouseRay)
 end
 
 return Boomerang
