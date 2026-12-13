@@ -11,6 +11,7 @@ local ProjectileUtils = require(ReplicatedStorage.Modules.Utils.ProjectileUtils)
 local Boomerang = {}
 
 local boomerangModel = ReplicatedStorage.Assets.Abilities.Boomerang.Model.BoomerangModel
+local boomerangSounds = ReplicatedStorage.Assets.Abilities.Boomerang.Sounds
 local boomerangConfig = require(ReplicatedStorage.Modules.Shared.BoomerangConfig)
 local boomerangDefaults = boomerangConfig.Defaults
 
@@ -18,14 +19,14 @@ local boomerangDefaults = boomerangConfig.Defaults
 local MAX_DIST = 500
 local MAX_TIME = 10
 local THROW_SPEED = 100
-local SPIN_SPEED = 1400
+local SPIN_SPEED = 1500
 
 local RETURN_ACCELERATION = 300
 local RETURN_TIME = 0.5
 local CATCH_DISTANCE = 3
 
 local MAX_CHARGES = 3
-local RECHARGE_TIME = 1
+local RECHARGE_TIME = 2
 
 -- LOCAL VARIABLES --
 local playerCharges = {}
@@ -135,6 +136,12 @@ Boomerang.ActivateAbility = function(player, ...)
 	boomerang.CanTouch = false
 	boomerang.CFrame = CFrame.lookAt(origin, origin + direction)
 	boomerang.Parent = boomerangFolder
+	
+	-- Play Throw Sound
+	local spinSound = boomerangSounds.SpinSound:Clone()
+	spinSound.PlaybackSpeed = 2.0
+	spinSound.Parent = boomerang
+	spinSound:Play()
 
 	-- Shoot Projectile
 	SwiftCast.SpawnProjectile({

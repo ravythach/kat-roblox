@@ -84,73 +84,53 @@
                         {
                           "name": "BoomerangModel",
                           "className": "Model",
-                          "guid": "15296",
+                          "guid": "8588044",
                           "children": [
                             {
                               "name": "BoomerangPart",
                               "className": "MeshPart",
-                              "guid": "14948",
+                              "guid": "8588042",
                               "children": [
+                                {
+                                  "name": "Attachment0",
+                                  "className": "Attachment",
+                                  "guid": "8588039",
+                                  "children": [
+                                    {
+                                      "name": "CircularWind",
+                                      "className": "ParticleEmitter",
+                                      "guid": "8588045"
+                                    }
+                                  ]
+                                },
                                 {
                                   "name": "Bandages",
                                   "className": "MeshPart",
-                                  "guid": "14949"
+                                  "guid": "8588043"
+                                },
+                                {
+                                  "name": "Trail",
+                                  "className": "Trail",
+                                  "guid": "8588046",
+                                  "children": [
+                                    {
+                                      "name": "TrailAtt0",
+                                      "className": "Attachment",
+                                      "guid": "8588040"
+                                    },
+                                    {
+                                      "name": "TrailAtt1",
+                                      "className": "Attachment",
+                                      "guid": "8588041"
+                                    }
+                                  ]
                                 },
                                 {
                                   "name": "WeldConstraint",
                                   "className": "WeldConstraint",
-                                  "guid": "19486"
+                                  "guid": "8588047"
                                 }
                               ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "OldModel",
-                          "className": "UnionOperation",
-                          "guid": "18913",
-                          "children": [
-                            {
-                              "name": "AlignPosition",
-                              "className": "AlignPosition",
-                              "guid": "12347"
-                            },
-                            {
-                              "name": "AngularVelocity",
-                              "className": "AngularVelocity",
-                              "guid": "12348"
-                            },
-                            {
-                              "name": "Attachment0",
-                              "className": "Attachment",
-                              "guid": "12597",
-                              "children": [
-                                {
-                                  "name": "Spin",
-                                  "className": "ParticleEmitter",
-                                  "guid": "16976"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "HitboxAttachment",
-                              "className": "Attachment",
-                              "guid": "12600"
-                            },
-                            {
-                              "name": "Trail",
-                              "className": "Trail",
-                              "guid": "18709"
-                            },
-                            {
-                              "name": "TrailAtt0",
-                              "className": "Attachment",
-                              "guid": "12598"
-                            },
-                            {
-                              "name": "TrailAtt1",
-                              "className": "Attachment",
-                              "guid": "12599"
                             }
                           ]
                         }
@@ -162,9 +142,14 @@
                       "guid": "13170",
                       "children": [
                         {
-                          "name": "Throw1",
+                          "name": "SpinSound",
                           "className": "Sound",
-                          "guid": "18470"
+                          "guid": "4951544"
+                        },
+                        {
+                          "name": "ThrowSound",
+                          "className": "Sound",
+                          "guid": "4951545"
                         }
                       ]
                     },

@@ -3,6 +3,7 @@ local activateAbilityRemote = ReplicatedStorage.Remotes.Abilities.ActivateAbilit
 local getAbilityStatsRemote = ReplicatedStorage.Remotes.Abilities.GetAbilityStats
 local HelperUtils = require(ReplicatedStorage.Modules.Utils.HelperUtils)
 local PlayerAnimations = require(ReplicatedStorage.Modules.Client.PlayerAnimations)
+local boomerangSounds = ReplicatedStorage.Assets.Abilities.Boomerang.Sounds
 
 local player = game:GetService("Players").LocalPlayer
 
@@ -19,6 +20,7 @@ Boomerang.ActivateAbility = function(slotNumber)
 	---| MAIN LOGIC |---
 	local mouseRay = HelperUtils.getMouseRay()
 	PlayerAnimations.ThrowBoomerang(player)
+	boomerangSounds.ThrowSound:Play()
 	activateAbilityRemote:FireServer(slotNumber, mouseRay)
 end
 
