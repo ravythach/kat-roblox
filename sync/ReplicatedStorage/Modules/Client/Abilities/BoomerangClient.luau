@@ -3,9 +3,10 @@ local activateAbilityRemote = ReplicatedStorage.Remotes.Abilities.ActivateAbilit
 local getAbilityStatsRemote = ReplicatedStorage.Remotes.Abilities.GetAbilityStats
 local HelperUtils = require(ReplicatedStorage.Modules.Utils.HelperUtils)
 local PlayerAnimations = require(ReplicatedStorage.Modules.Client.PlayerAnimations)
-local boomerangSounds = ReplicatedStorage.Assets.Abilities.Boomerang.Sounds
+local BoomerangConfig = require(ReplicatedStorage.Modules.Shared.BoomerangConfig)
 
 local player = game:GetService("Players").LocalPlayer
+local boomerangSounds = BoomerangConfig.Sounds
 
 local Boomerang = {}
 

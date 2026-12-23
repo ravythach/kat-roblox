@@ -13,6 +13,8 @@ BoomerangConfig.Defaults = table.freeze({
 	projectileDamage = 20,
 	projectileMaxTime = 10,
 	projectileSpinSpeed = 1500,
+	maxCharges = 3,
+	
 })
 
 return BoomerangConfig
