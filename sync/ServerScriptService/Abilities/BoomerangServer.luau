@@ -15,23 +15,8 @@ local boomerangSounds = ReplicatedStorage.Assets.Abilities.Boomerang.Sounds
 local boomerangConfig = require(ReplicatedStorage.Modules.Shared.BoomerangConfig)
 local boomerangDefaults = boomerangConfig.Defaults
 
--- BOOMERANG SETTINGS --
-local MAX_DIST = 500
-local MAX_TIME = 10
-local THROW_SPEED = 100
-local SPIN_SPEED = 1500
-
-local RETURN_ACCELERATION = 300
-local RETURN_TIME = 0.5
-local CATCH_DISTANCE = 3
-
-local MAX_CHARGES = 3
-local RECHARGE_TIME = 2
-
--- LOCAL VARIABLES --
+-- Boomerang Settings --
 local playerCharges = {}
-
--- Boomerang Folder
 local boomerangFolder = Instance.new("Folder")
 boomerangFolder.Name = "Boomerangs"
 boomerangFolder.Parent = workspace
@@ -40,7 +25,7 @@ boomerangFolder.Parent = workspace
 local function consumeCharge(player)
 	if not playerCharges[player] then
 		playerCharges[player] = {
-			Charges = MAX_CHARGES,
+			Charges = boomerangDefaults.maxCharges,
 			Recharging = false,
 		}
 	end
@@ -57,8 +42,8 @@ local function consumeCharge(player)
 		data.Recharging = true
 
 		task.spawn(function()
-			while data.Charges < MAX_CHARGES do
-				task.wait(RECHARGE_TIME)
+			while data.Charges < boomerangDefaults.maxCharges do
+				task.wait(boomerangDefaults.rechargeTime)
 
 				if playerCharges[player] ~= data then
 					return
@@ -146,11 +131,11 @@ Boomerang.ActivateAbility = function(player, ...)
 	-- Shoot Projectile
 	SwiftCast.SpawnProjectile({
 		Position = origin,
-		Velocity = direction * THROW_SPEED,
+		Velocity = direction * boomerangDefaults.projectileThrowSpeed,
 		Acceleration = vector.zero,
 
-		MaxFlyTime = MAX_TIME,
-		MaxFlyDistance = MAX_DIST,
+		MaxFlyTime = boomerangDefaults.projectileMaxTime,
+		MaxFlyDistance = boomerangDefaults.projectileMaxDist,
 
 		ProjectilePart = boomerang,
 		ProjectilePartRotation = CFrame.identity,
@@ -168,28 +153,28 @@ Boomerang.ActivateAbility = function(player, ...)
 
 			-- Spin
 			projectile.ProjectilePartRotation *=
-				CFrame.Angles(0, math.rad(SPIN_SPEED) * deltaTime, 0)
+				CFrame.Angles(0, math.rad(boomerangDefaults.projectileSpinSpeed) * deltaTime, 0)
 
 			-- Return
-			if projectile.Elapsed >= RETURN_TIME then
+			if projectile.Elapsed >= boomerangDefaults.projectileTimeUntilReturn then
 				local offset = hrp.Position - projectile.Position
 
 				-- Catch Boomerang
-				if offset.Magnitude <= CATCH_DISTANCE then
+				if offset.Magnitude <= boomerangDefaults.projectileCatchRange then
 					projectile.ProjectilePart:Destroy()
 					return
 				end
 
 				-- Calculate Target Velocity
-				local targetVelocity = offset.Unit * THROW_SPEED
+				local targetVelocity = offset.Unit * boomerangDefaults.projectileThrowSpeed
 				local velocityDifference =
 					targetVelocity - projectile.Velocity
 
 				-- Apply Return Acceleration
 				if deltaTime > 0 then
-					if velocityDifference.Magnitude > RETURN_ACCELERATION * deltaTime then
+					if velocityDifference.Magnitude > boomerangDefaults.projectileReturnSpeed * deltaTime then
 						projectile.Acceleration =
-							velocityDifference.Unit * RETURN_ACCELERATION
+							velocityDifference.Unit * boomerangDefaults.projectileReturnSpeed
 					else
 						projectile.Acceleration =
 							velocityDifference / deltaTime

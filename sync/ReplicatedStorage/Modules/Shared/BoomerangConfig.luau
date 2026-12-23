@@ -12,7 +12,12 @@ BoomerangConfig.Defaults = table.freeze({
 	projectileSpeed = 80,
 	projectileDamage = 20,
 	projectileMaxTime = 10,
+	projectileMaxDist = 500,
+	projectileThrowSpeed = 100,
 	projectileSpinSpeed = 1500,
+	projectileReturnSpeed = 300,
+	projectileTimeUntilReturn = 0.5,
+	projectileCatchRange = 3,		-- Number: Amount of studs from player
 	maxCharges = 3,
 	rechargeTime = 5,
 })
