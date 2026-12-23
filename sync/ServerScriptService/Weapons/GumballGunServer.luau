@@ -8,6 +8,7 @@ local ProjectileUtils = require(RepStorage.Modules.Utils.ProjectileUtils)
 local HelperUtils = require(RepStorage.Modules.Utils.HelperUtils)
 local Config = require(RepStorage.Modules.Shared.GumballGunConfig)
 local Defaults = Config.Defaults
+local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
 
 local GumballGun = {}
 
@@ -79,7 +80,7 @@ GumballGun.PrimaryFire = function(player, mouseRay)
 
 	if typeof(mouseRay) ~= "Ray" then return end
 	
-	local weaponStats = PlayerService.Data[player].Loadout.Weapon.Stats
+	local weaponStats = PlayerService.GetWeaponStats(player)
 
 	-- COOLDOWN --
 	local now = os.clock()

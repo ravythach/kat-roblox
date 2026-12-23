@@ -3,12 +3,15 @@ local activateAbilityRemote = ReplicatedStorage.Remotes.Abilities.ActivateAbilit
 local getAbilityStatsRemote = ReplicatedStorage.Remotes.Abilities.GetAbilityStats
 local HelperUtils = require(ReplicatedStorage.Modules.Utils.HelperUtils)
 local PlayerAnimations = require(ReplicatedStorage.Modules.Client.PlayerAnimations)
-local BoomerangConfig = require(ReplicatedStorage.Modules.Shared.BoomerangConfig)
-
-local player = game:GetService("Players").LocalPlayer
-local boomerangSounds = BoomerangConfig.Sounds
 
 local Boomerang = {}
+
+local boomerangModel = ReplicatedStorage.Assets.Abilities.Boomerang.Model.BoomerangModel
+local boomerangSounds = ReplicatedStorage.Assets.Abilities.Boomerang.Sounds
+local boomerangConfig = require(ReplicatedStorage.Modules.Shared.BoomerangConfig)
+local boomerangDefaults = boomerangConfig.Defaults
+
+local player = game:GetService("Players").LocalPlayer
 
 Boomerang.ActivateAbility = function(slotNumber)
 	local loadout = player:WaitForChild("Loadout")

@@ -3,8 +3,6 @@ local RepStorage = game:GetService("ReplicatedStorage")
 local PlayerService = require(ServerScriptService.Services.PlayerService)
 local primaryFireRemote = RepStorage.Remotes.Weapons.PrimaryFire
 local secondaryFireRemote = RepStorage.Remotes.Weapons.SecondaryFire
-local getWeaponStatsRemote = RepStorage.Remotes.Weapons.GetWeaponStats
-
 -----------------------------------------
 
 primaryFireRemote.OnServerEvent:Connect(function(player, mouseRay, ...)
@@ -19,8 +17,4 @@ secondaryFireRemote.OnServerEvent:Connect(function(player, mouseRay, ...)
 	local weaponModule = require(ServerScriptService.Weapons[`{weaponName}Server`])
 	weaponModule.SecondaryFire(player, mouseRay, ...)
 end)
-
-getWeaponStatsRemote.OnServerInvoke = function(player)
-    return PlayerService.Data[player].Loadout.Weapon.Stats
-end
 
